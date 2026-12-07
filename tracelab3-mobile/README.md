@@ -1,19 +1,19 @@
-# INATrace Mobile App
+﻿# TRACE.LAB3 Mobile App
 
-INATrace is a digital open-source solution designed to enhance the economic conditions of smallholder farmers by improving the traceability of global supply chains. Funded by the German Federal Ministry for Economic Cooperation and Development (BMZ) and implemented by GIZ, INATrace provides an efficient internal management system for cooperatives, digitally stores supply chain data, and supports compliance with regulations like the EU Deforestation Regulation (EUDR).
+TRACE.LAB3 is a digital open-source solution designed to enhance the economic conditions of smallholder farmers by improving the traceability of global supply chains. Funded by the German Federal Ministry for Economic Cooperation and Development (BMZ) and implemented by GIZ, TRACE.LAB3 provides an efficient internal management system for cooperatives, digitally stores supply chain data, and supports compliance with regulations like the EU Deforestation Regulation (EUDR).
 
-[Learn more on Google Play](https://play.google.com/store/apps/details?hl=en-US&id=com.sunesis.inatrace)  
-[Learn more on App Store](https://apps.apple.com/us/app/inatrace/id6572305162)
+[Learn more on Google Play](https://play.google.com/store/apps/details?hl=en-US&id=com.sunesis.TRACE.LAB3)  
+[Learn more on App Store](https://apps.apple.com/us/app/TRACE.LAB3/id6572305162)
 
-Project is composed of 4 parts, coordinated from the [INATrace project hub](https://github.com/agstack/inatrace) (project-wide documentation and governance):
+Project is composed of 4 parts, coordinated from the [TRACE.LAB3 project hub](https://github.com/agstack/TRACE.LAB3) (project-wide documentation and governance):
 
-* [Frontend application](https://github.com/agstack/inatrace-frontend)
-* [Mobile app](https://github.com/agstack/inatrace-mobile)
-* [Java backend](https://github.com/agstack/inatrace-backend)
-* [Coffee network](https://github.com/agstack/inatrace-coffee-network)
+* [Frontend application](https://github.com/agstack/TRACE.LAB3-frontend)
+* [Mobile app](https://github.com/agstack/TRACE.LAB3-mobile)
+* [Java backend](https://github.com/agstack/TRACE.LAB3-backend)
+* [Coffee network](https://github.com/agstack/TRACE.LAB3-coffee-network)
 
 ## Technical Documentation
-For detailed technical documentation, please refer to [TECHNICAL_DOCUMENTATION.md](https://github.com/agstack/inatrace-backend/blob/main/TECHNICAL_DOCUMENTATION.md).
+For detailed technical documentation, please refer to [TECHNICAL_DOCUMENTATION.md](https://github.com/agstack/TRACE.LAB3-backend/blob/main/TECHNICAL_DOCUMENTATION.md).
 
 ## Key Features
 
@@ -23,12 +23,12 @@ For detailed technical documentation, please refer to [TECHNICAL_DOCUMENTATION.m
 
 ## Running the App Locally
 
-To run the INATrace app locally, follow these steps:
+To run the TRACE.LAB3 app locally, follow these steps:
 
 1. **Clone the Repository**:
 
    ```bash
-   git clone https://github.com/agstack/inatrace-mobile.git
+   git clone https://github.com/agstack/TRACE.LAB3-mobile.git
    ```
 
 2. **Install Dependencies**: Ensure you have [Node.js](https://nodejs.org/) installed, then install the project dependencies.
@@ -51,7 +51,7 @@ To run the INATrace app locally, follow these steps:
    `IOS_BUNDLE_IDENTIFIER` is optional and selects the iOS bundle identifier
    during Expo configuration and native project generation. If omitted, it
    defaults to `com.sunesis.inatracemobile`. For Codemagic, configure it as an
-   environment variable, for example `org.example.inatrace`, and ensure it
+   environment variable, for example `org.example.TRACE.LAB3`, and ensure it
    matches the App ID and signing profile in the target Apple account. If an
    iOS native project already exists, regenerate or update it before building
    so its bundle identifier matches the selected value.
@@ -61,7 +61,7 @@ To run the INATrace app locally, follow these steps:
 
 4. **Build and launch the native app**:
 
-   Open the installed INATrace app, not Expo Go. INATrace uses native modules
+   Open the installed TRACE.LAB3 app, not Expo Go. TRACE.LAB3 uses native modules
    such as `react-native-blob-util` and Realm that are not included in Expo Go.
    If startup reports `react-native-blob-util: the native module is not
    available`, build and launch the native app with the command below. A
@@ -175,15 +175,15 @@ For detailed instructions and troubleshooting, refer to the [official EAS Build 
 
 ## Additional Resources
 
-- **Documentation**: Comprehensive guides and tutorials are available on the [INATrace Documentation Site](https://inatrace-docs.vercel.app/).
+- **Documentation**: Comprehensive guides and tutorials are available on the [TRACE.LAB3 Documentation Site](https://TRACE.LAB3-docs.vercel.app/).
 
-- **Questions and discussion**: [INATrace mailing list](https://lists.agstack.org/g/inatrace).
+- **Questions and discussion**: [TRACE.LAB3 mailing list](https://lists.agstack.org/g/TRACE.LAB3).
 
-By following these instructions, you can effectively run and build the INATrace app locally, contributing to a more transparent and equitable global supply chain.
+By following these instructions, you can effectively run and build the TRACE.LAB3 app locally, contributing to a more transparent and equitable global supply chain.
 
 ## Contribution
 
-Project INATrace welcomes contribution from everyone. See [CONTRIBUTING.md](CONTRIBUTING.md) for help getting started.
+Project TRACE.LAB3 welcomes contribution from everyone. See [CONTRIBUTING.md](CONTRIBUTING.md) for help getting started.
 
 ## License
 

@@ -1,15 +1,15 @@
-# INATrace
+﻿# TRACE.LAB3
 
 Open-source blockchain-based track and trace system for an agricultural commodities (such as coffee) supply
 chain run. It provides transparency and creation of trust through
 digitalization of supply chains, connects every actor along the supply chain, assures quality and fair pricing.
 
-Project is composed of 4 parts, coordinated from the [INATrace project hub](https://github.com/agstack/inatrace) (project-wide documentation and governance):
+Project is composed of 4 parts, coordinated from the [TRACE.LAB3 project hub](https://github.com/agstack/TRACE.LAB3) (project-wide documentation and governance):
 
-* [Frontend application](https://github.com/agstack/inatrace-frontend)
-* [Mobile app](https://github.com/agstack/inatrace-mobile)
-* [Java backend](https://github.com/agstack/inatrace-backend)
-* [Coffee network](https://github.com/agstack/inatrace-coffee-network)
+* [Frontend application](https://github.com/agstack/TRACE.LAB3-frontend)
+* [Mobile app](https://github.com/agstack/TRACE.LAB3-mobile)
+* [Java backend](https://github.com/agstack/TRACE.LAB3-backend)
+* [Coffee network](https://github.com/agstack/TRACE.LAB3-coffee-network)
 
 # Frontend
 
@@ -33,9 +33,9 @@ npm run dev               # http://localhost:4200
 Generate the farmer import confirmation client from the reviewed backend contract with:
 
 ```bash
-node scripts/generate-farmer-import-api.js ../inatrace-backend/docs/api-contract/openapi.json
-node scripts/generate-farmer-import-api.js --check ../inatrace-backend/docs/api-contract/openapi.json
-node scripts/test-farmer-import-api.js ../inatrace-backend/docs/api-contract/openapi.json
+node scripts/generate-farmer-import-api.js ../TRACE.LAB3-backend/docs/api-contract/openapi.json
+node scripts/generate-farmer-import-api.js --check ../TRACE.LAB3-backend/docs/api-contract/openapi.json
+node scripts/test-farmer-import-api.js ../TRACE.LAB3-backend/docs/api-contract/openapi.json
 ```
 
 This focused generator extracts the import and two confirmation operations and produces their
@@ -47,7 +47,7 @@ the outputs when the backend contract changes.
 | Page | What it covers |
 |---|---|
 | [Getting started](docs/getting-started.md) | Requirements, running locally, tests, ports, regenerating the API client |
-| [Using INATrace](docs/user-interface.md) | Welcome page, registration, the home screen |
+| [Using TRACE.LAB3](docs/user-interface.md) | Welcome page, registration, the home screen |
 | [Products](docs/products.md) | Product settings, QR labels, stakeholders, final products, B2C page |
 | [Company operations](docs/companies.md) | Deliveries, processing, payments, farmers and collectors |
 | [Dashboard](docs/dashboard.md) | Delivery and processing-performance reporting |
@@ -60,8 +60,8 @@ editing them here updates the site.
 
 ## Contribution
 
-Project INATrace welcomes contribution from everyone. See [CONTRIBUTING.md](CONTRIBUTING.md) for help getting started, and [CONTRIBUTORS.md](CONTRIBUTORS.md) for the people who have built it.
-Questions and discussion go to the [INATrace mailing list](https://lists.agstack.org/g/inatrace).
+Project TRACE.LAB3 welcomes contribution from everyone. See [CONTRIBUTING.md](CONTRIBUTING.md) for help getting started, and [CONTRIBUTORS.md](CONTRIBUTORS.md) for the people who have built it.
+Questions and discussion go to the [TRACE.LAB3 mailing list](https://lists.agstack.org/g/TRACE.LAB3).
 
 ## License
 

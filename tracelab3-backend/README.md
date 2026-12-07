@@ -1,13 +1,13 @@
-# INATrace
+﻿# TRACE.LAB3
 
-INATrace is a digital open-source solution designed to enhance the economic conditions of smallholder farmers by improving the traceability of global supply chains. Funded by the German Federal Ministry for Economic Cooperation and Development (BMZ) and implemented by GIZ, INATrace provides an efficient internal management system for cooperatives, digitally stores supply chain data, and supports compliance with regulations like the EU Deforestation Regulation (EUDR).
+TRACE.LAB3 is a digital open-source solution designed to enhance the economic conditions of smallholder farmers by improving the traceability of global supply chains. Funded by the German Federal Ministry for Economic Cooperation and Development (BMZ) and implemented by GIZ, TRACE.LAB3 provides an efficient internal management system for cooperatives, digitally stores supply chain data, and supports compliance with regulations like the EU Deforestation Regulation (EUDR).
 
-Project is composed of 4 parts, coordinated from the [INATrace project hub](https://github.com/agstack/inatrace) (project-wide documentation and governance):
+Project is composed of 4 parts, coordinated from the [TRACE.LAB3 project hub](https://github.com/agstack/TRACE.LAB3) (project-wide documentation and governance):
 
-* [Frontend application](https://github.com/agstack/inatrace-frontend)
-* [Mobile app](https://github.com/agstack/inatrace-mobile)
-* [Java backend](https://github.com/agstack/inatrace-backend)
-* [Coffee network](https://github.com/agstack/inatrace-coffee-network)
+* [Frontend application](https://github.com/agstack/TRACE.LAB3-frontend)
+* [Mobile app](https://github.com/agstack/TRACE.LAB3-mobile)
+* [Java backend](https://github.com/agstack/TRACE.LAB3-backend)
+* [Coffee network](https://github.com/agstack/TRACE.LAB3-coffee-network)
 
 # Backend
 
@@ -49,8 +49,8 @@ documentation site. Read it for background, verify before relying on it.
 
 ## Contribution
 
-Project INATrace welcomes contribution from everyone. See [CONTRIBUTING.md](CONTRIBUTING.md) for help getting started, and [CONTRIBUTORS.md](CONTRIBUTORS.md) for the people who have built it.
-Questions and discussion go to the [INATrace mailing list](https://lists.agstack.org/g/inatrace).
+Project TRACE.LAB3 welcomes contribution from everyone. See [CONTRIBUTING.md](CONTRIBUTING.md) for help getting started, and [CONTRIBUTORS.md](CONTRIBUTORS.md) for the people who have built it.
+Questions and discussion go to the [TRACE.LAB3 mailing list](https://lists.agstack.org/g/TRACE.LAB3).
 
 ## License
 
