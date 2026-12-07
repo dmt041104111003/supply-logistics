@@ -1,0 +1,13 @@
+TRACE.LAB3 - Tai khoan test (NeonDB)
+
+1. SYSTEM_ADMIN
+   Username: a
+   Mat khau: 1
+
+2. REGIONAL_ADMIN
+   Username: r
+   Mat khau: 1
+
+3. USER
+   Username: u
+   Mat khau: 1
