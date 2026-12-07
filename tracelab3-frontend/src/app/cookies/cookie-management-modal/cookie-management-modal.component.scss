@@ -1,0 +1,42 @@
+@import "../../../variables";
+
+.modal-header {
+    border-bottom: 0 none;
+}
+.modal-footer {
+    border-top: 0 none;
+}
+
+.sp-cookie-management-table {
+    margin: 1rem;
+}
+
+.sp-cookie-management-label {
+
+    span:first-child {
+        display: block;
+    }
+    span:last-child {
+        display: inline-block;
+        margin-bottom: 1rem;
+        padding-right: 1rem;
+        font-size: 85%;
+        font-style: italic;
+        color: #888;
+    }
+}
+
+.modal-container {
+    .form-check-input:checked ~ .form-check-label::before {
+        border-color: $theme-primary;
+        background-color: $theme-primary;
+    }
+
+    .form-check-input:focus ~ .form-check-label::before {
+        box-shadow: 0 0 0 0.2rem $theme-primary-light;
+    }
+
+    .form-check-input:focus:not(:checked) ~ .form-check-label::before {
+        border-color: $theme-primary;
+    }
+}

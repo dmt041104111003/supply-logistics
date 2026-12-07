@@ -1,0 +1,21 @@
+name: inatrace-postgres-local
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: inatrace
+      POSTGRES_PASSWORD: ${INATRACE_POSTGRES_ADMIN_PASSWORD:?set INATRACE_POSTGRES_ADMIN_PASSWORD}
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C.UTF-8
+    ports:
+      - "127.0.0.1:${INATRACE_DATABASE_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "inatrace"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:

@@ -1,0 +1,35 @@
+
+<div class="d-flex flex-column fixed-top">
+  <nav class="navbar navbar-expand-sm custom-navbar-white af-nav">
+
+    <div class="navbar-nav ms-auto af-nav--user">
+      <app-user-box></app-user-box>
+    </div>
+
+    @if (drobtinice) {
+      <div class="drobtinice d-flex af-nav--crumbs">
+        <div class="above-sidenav-icon above-sidenav-icon--expanded" (click)=goUp()>
+          <span class="above-sidenav-icon-shape above-sidenav-icon-shape--back"></span>
+        </div>
+        <span class="drobtinice--title">{{drobtiniceTitle}}</span>
+      </div>
+    }
+
+    <!-- work in progress - update via service -->
+    @if (tabs$ | async; as tabs) {
+      <ul class="topnav-tabs af-nav--tabs">
+        @for (tab of tabs; track tab; let i = $index) {
+          <li [class.active]="rootTab === i"
+            [class.locked]="isLockedIndex(i)"
+            (click)="setIndex(i)">
+            <a>{{ tab }}
+              <!-- <div [class.active]="selectedIndex === i" class="topnav-tabs-bottom"></div> -->
+              <div [class.active]="rootTab === i" class="topnav-tabs-bottom"></div>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+
+  </nav>
+</div>

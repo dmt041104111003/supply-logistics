@@ -1,0 +1,17 @@
+<div id="map-container" class="mt-2">
+  @if (mapUnavailable) {
+    <div class="map map-unavailable">
+      <div class="map-unavailable-message" i18n="@@map.unavailable.message">
+            The map is unavailable. Plot locations are still saved and can be exported.
+        </div>
+    </div>
+  }
+  @if (!mapUnavailable) {
+    <div class="map" id="{{ mapId }}"></div>
+    @if (hiddenPlotsCount > 0) {
+      <div class="map-hidden-plots-message" role="status" i18n="@@map.plots.hidden.message">
+        Some plots could not be displayed because their coordinates are missing or invalid.
+      </div>
+    }
+  }
+</div>

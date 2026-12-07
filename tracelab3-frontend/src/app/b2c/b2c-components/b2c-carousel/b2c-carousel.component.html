@@ -1,0 +1,46 @@
+
+<div class="carousel">
+  @for (item of slides; track item; let i = $index) {
+    @if (i === currentSlide) {
+      <div class="af-b2c-sliders">
+        @if (!productionRecords) {
+          <div class="af-b2c-sliders-arrows" (click)="onPreviousClick()">
+            <span class="af-b2c-sliders-arrows-shape af-b2c-sliders-arrows-shape--prev"></span>
+          </div>
+        }
+        <div class="af-b2c-sliders--main">
+          <!-- <img src="/api/public/document/{{item.document.storageKey}}" class="" /> -->
+          <img alt=""
+            src="/api/public/image/{{item.document.storageKey}}/MEDIUM"
+            default="/api/public/image/{{item.document.storageKey}}">
+          </div>
+          @if (!productionRecords) {
+            <div class="af-b2c-sliders-arrows" (click)="onNextClick()">
+              <span class="af-b2c-sliders-arrows-shape af-b2c-sliders-arrows-shape--next"></span>
+            </div>
+          }
+        </div>
+        @if (productionRecords) {
+          <div class="af-b2c-sliders af-b2c-sliders--narrow">
+            <div class="af-b2c-sliders-arrows" (click)="onPreviousClick()">
+              <span class="af-b2c-sliders-arrows-shape af-b2c-sliders-arrows-shape--prev"></span>
+            </div>
+            <div class="af-b2c-sliders-arrows" (click)="onNextClick()">
+              <span class="af-b2c-sliders-arrows-shape af-b2c-sliders-arrows-shape--next"></span>
+            </div>
+          </div>
+        }
+        @if (!productionRecords) {
+          <h2 [style.font-family]="b2cSettings?.textFont ? 'custom-text' : ''">{{item.name}}</h2>
+        }
+        <p [style.font-family]="b2cSettings?.textFont ? 'custom-text' : ''">{{item.description}}</p>
+        @if (!productionRecords) {
+          <blockquote>
+            <span [style.font-family]="b2cSettings?.textFont ? 'custom-text' : ''">
+              {{item.quote}}
+            </span>
+          </blockquote>
+        }
+      }
+    }
+  </div>

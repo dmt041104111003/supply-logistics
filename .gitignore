@@ -1,0 +1,9 @@
+﻿node_modules/
+target/
+dist/
+.angular/
+.expo/
+.env
+application.properties
+
+tracelab3-frontend/src/assets/env.js

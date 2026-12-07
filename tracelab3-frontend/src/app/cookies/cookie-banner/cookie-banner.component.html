@@ -1,0 +1,24 @@
+<div class="container-fluid cookieWrap">
+  <div class="container">
+    <div class="row">
+      <nav class="navbar navbar-dark" style="height: 80px;">
+        <a class="container" href="#">
+          <img src="/assets/landing-page/landing-ATC-logo.png" alt="Logo image" style="height: 80px;">
+        </a>
+      </nav>
+    </div>
+    <div class="nav-banner-spacer"></div>
+    <div class="row d-flex justify-content-center">
+      <div class="col-sm-0 col-lg-2"></div>
+      <div class="col-sm-12 col-lg-8 sp-cookie" i18n="@@cookies.cookieBanner.segmentWithButton">
+        <p class="sp-cookie-header">Cookie trên trang này</p>
+        <p class="sp-cookie-text">Trang web sử dụng cookie cho nhiều mục đích khác nhau. Một số cookie là cần thiết cho hoạt động của dịch vụ trực tuyến, trong khi các cookie phân tích và cài đặt giúp mang lại trải nghiệm người dùng tốt hơn và sử dụng trang web dễ dàng hơn.</p>
+        <p class="sp-cookie-text">Bạn có thể tìm hiểu thêm về cookie tại <a [href]="cookieInfoUrl">Cookie</a>. Bằng việc tiếp tục sử dụng trang web, bạn đồng ý với việc sử dụng cookie. Bạn có thể chỉnh sửa <a [href]="cookieInfoUrl">cài đặt cookie tại đây</a>.</p>
+        <button class="btn sp-cookie-btn">
+          <a (click)="onAccept.next($event)"><span class="btn-span">Đồng ý</span></a>
+        </button>
+      </div>
+      <div class="col-sm-0 col-lg-2"></div>
+    </div>
+  </div>
+</div>

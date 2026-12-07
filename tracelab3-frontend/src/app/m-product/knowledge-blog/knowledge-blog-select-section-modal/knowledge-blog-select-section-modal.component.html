@@ -1,0 +1,28 @@
+<div class="modal-container">
+  <div class="modal-header">
+    <h4 class="modal-title sp-faq-modal-title">{{title}}</h4>
+    @if (dismissable) {
+      <button type="button" class="btn-close" aria-label="Close"
+        (click)="activeModal.dismiss('Cross click')">
+      </button>
+    }
+  </div>
+  <div class="modal-body">
+    @if (instructionsHtml) {
+      <div [innerHTML]="instructionsHtml"></div>
+    }
+    <single-choice [label]="null"
+      [formControlInput]="form"
+      [codebookService]="codebookStatus"
+      style="min-width: 150px;">
+    </single-choice>
+  </div>
+  <div class="modal-footer" i18n="@@knowledgeBLogSelectSection.modal.footer.buttons">
+    <button type="button" class="btn btn-outlined" (click)="cancel()">
+      <span>Cancel</span>
+    </button>
+    <button type="button" class="btn" [class.disabled]="!form.value" (click)="onConfirm()">
+      <span>Confirm</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+@if (facilities$ | async; as facilities) {
+  <div class="container container--bare">
+    @if (categoryOne.length > 0) {
+      <div class="row" style="margin-top: 30px;">
+        @for (facility of categoryOne; track facility; let i = $index) {
+          <div class="col-md-6 col-lg-4 col--bare">
+            <app-facility-card [facility]="facility"
+              [indexInList]="i"
+              [companyId]="companyId"
+              [actions]="processingActions">
+            </app-facility-card>
+          </div>
+        }
+      </div>
+    }
+    @if (categoryTwo.length > 0) {
+      <div class="row" style="margin-top: 30px;">
+        @for (facility of categoryTwo; track facility; let i = $index) {
+          <div class="col-md-6 col-lg-4 col--bare">
+            <app-facility-card [facility]="facility"
+              [indexInList]="i"
+              [companyId]="companyId"
+            [actions]="processingActions"></app-facility-card>
+          </div>
+        }
+      </div>
+    }
+    @if (categoryThree.length > 0) {
+      <div class="row" style="margin-top: 30px;">
+        @for (facility of categoryThree; track facility; let i = $index) {
+          <div class="col-md-6 col-lg-4 col--bare">
+            <app-facility-card [facility]="facility"
+              [indexInList]="i"
+              [companyId]="companyId"
+            [actions]="processingActions"></app-facility-card>
+          </div>
+        }
+      </div>
+    }
+    @if (categoryFour.length > 0) {
+      <div class="row" style="margin-top: 30px;">
+        @for (facility of categoryFour; track facility; let i = $index) {
+          <div class="col-md-6 col-lg-4 col--bare">
+            <app-facility-card [facility]="facility"
+              [indexInList]="i"
+              [companyId]="companyId"
+            [actions]="processingActions"></app-facility-card>
+          </div>
+        }
+      </div>
+    }
+    @if (categoryFive.length > 0) {
+      <div class="row" style="margin-top: 30px;">
+        @for (facility of categoryFive; track facility; let i = $index) {
+          <div class="col-md-6 col-lg-4 col--bare">
+            <app-facility-card [facility]="facility"
+              [indexInList]="i"
+              [companyId]="companyId"
+            [actions]="processingActions"></app-facility-card>
+          </div>
+        }
+      </div>
+    }
+    @if (categoryOther.length > 0) {
+      <div class="row" style="margin-top: 30px;">
+        @for (facility of categoryOther; track facility; let i = $index) {
+          <div class="col-md-6 col-lg-4 col--bare">
+            <app-facility-card [facility]="facility"
+              [indexInList]="i"
+              [companyId]="companyId"
+            [actions]="processingActions"></app-facility-card>
+          </div>
+        }
+      </div>
+    }
+  </div>
+  @if (facilities && facilities.items && facilities.items.length === 0) {
+    <div
+      class="no-list-results"
+      i18n="@@productLabelStockProcessingFacilityList.noFacilities">
+    No facilities
+  </div>
+  }
+}

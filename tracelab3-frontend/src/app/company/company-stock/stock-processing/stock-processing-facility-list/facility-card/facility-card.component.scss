@@ -1,0 +1,312 @@
+@import "../../../../../../variables";
+
+.af-card-icon {
+  background-color: $af-card-bg;
+  color: $secondary;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.34px;
+  line-height: 18px;
+  border: none;
+  height: $card-icon-bg-size;
+}
+.af-card-icon:hover{
+  background-color: $af-card-bg;
+  color: $secondary;
+}
+.af-card-icon {
+  height: $card-icon-bg-size;
+}
+
+.af-card {
+  background: $white;
+  border: 1px solid $af-card-border;
+  box-shadow: 0 3px 9px 0 rgba(37,38,94,0.04);
+  border-radius: 5px;
+  min-height: 162px;
+
+  // based paddings and margins
+  //for both content blocks
+  &-section {
+
+    &-content {
+      // default padding for whole top card
+      padding: 5px 20px 10px 15px;
+
+      .af-card {
+        &-indicator {
+          background: $af-card-indicator-bg;
+          border: 0.5px solid $af-card-indicator-border;
+          height: 8px;
+          width: 8px;
+          border-radius: 50%;
+          float: right;
+          margin-top: 6px;
+          margin-right: -10px;
+        }
+
+        &-title {
+          font-size: 18px;
+          color: $af-card-title;
+          letter-spacing: 0;
+          margin-top: 15px;
+          margin-bottom: 5px;
+          margin-right: 5px;
+          display: inline-block;
+          height: (2 * $af-card-title-lineheight) + rem;
+
+          // https://stackoverflow.com/questions/15909489/text-overflow-ellipsis-on-two-lines
+          line-height: $af-card-title-lineheight;
+          @include ellipsis-2-rows;
+        }
+
+        &-subtitle {
+          font-size: 14px;
+          color: $af-card-subtitle;
+          letter-spacing: 0;
+          line-height: 14px;
+          // padding-bottom: 15px;
+          display: inline-block;
+        }
+
+        &-description {
+          font-size: 10px;
+          color: $af-card-description;
+          margin-top: 10px;
+          margin-bottom: 0;
+          display: inline-block;
+
+          line-height: $af-card-description-lineheight;
+          @include ellipsis-2-rows;
+        }
+
+        // HERE BE ICONS for cards
+        &-icon {
+          // This adds basic shape of
+          // icon with a background
+          background-color: inherit;
+          height: $card-icon-size;
+          width: $card-icon-size;
+          margin-right: -12px;
+          margin-top: -4px;
+          display: block;
+          float: right;
+
+          &-shape {
+            // This defines placement of icon as mask, background color defines color of icon
+            display: inline-block;
+            width: $card-icon-size;
+            height: $card-icon-size;
+            background: $af-icon-shape-bg;  // this will be color of icon, default is --BLUE
+            mask-size: cover;
+
+            // list icon
+            // sources here
+            &--proto {
+              mask: url(/assets/icons/icon-card-map.svg) no-repeat;
+            }
+            &--home {
+              mask: url(/assets/icons/icon-card-home.svg) no-repeat;
+            }
+            &--seedling {
+              mask: url(/assets/icons/icon-card-seedling.svg) no-repeat;
+            }
+            &--cogwheel {
+              mask: url(/assets/icons/icon-card-cogwheel.svg) no-repeat;
+            }
+          }
+        }
+      }
+    }
+
+    // HERE WE START
+    // THEMING & Changing
+    // colors to --cyan, ...
+
+    &-content--cyan {
+
+      // indicator up top right
+      $af-card-indicator-bg: $white;
+      $af-card-indicator-border: $moderate-cyan;
+
+      // icon bottom right in upper section
+      $af-icon-shape-bg: $moderate-cyan;
+
+      border-bottom: 1px solid $af-card-border;
+
+      .af-card {
+        &-indicator {
+          background: $af-card-indicator-bg;
+          border: 0.5px solid $af-card-indicator-border;
+        }
+        &-title {
+          color: $af-card-title;
+        }
+        &-subtitle {
+          color: $af-card-subtitle;
+        }
+        &-description {
+          color: $af-card-description;
+        }
+        &-icon {
+          background-color: inherit;
+
+          &-shape {
+            background: $af-icon-shape-bg;  // this will be color of icon, default is --BLUE
+          }
+        }
+      }
+    }
+
+    &-content--red {
+      $af-card-indicator-bg: $pale-red;               // soft
+      $af-card-indicator-border: $moderate-red;       // moderate
+      $af-icon-shape-bg: $moderate-red;               // moderate
+
+      border-bottom: 1px solid $af-card-border;
+
+      .af-card {
+        &-indicator {
+          background: $af-card-indicator-bg;
+          border: 0.5px solid $af-card-indicator-border;
+        }
+        &-title {
+          color: $af-card-title;
+        }
+        &-subtitle {
+          color: $af-card-subtitle;
+        }
+        &-description {
+          color: $af-card-description;
+        }
+        &-icon {
+          background-color: inherit;
+
+          &-shape {
+            background: $af-icon-shape-bg;  // this will be color of icon, default is --BLUE
+          }
+        }
+      }
+    }
+
+    &-content--green {
+      $af-card-indicator-bg: $pale-green;               // soft
+      $af-card-indicator-border: $moderate-green;       // moderate
+      $af-icon-shape-bg: $moderate-green;               // moderate
+
+      border-bottom: 1px solid $af-card-border;
+
+      .af-card {
+        &-indicator {
+          background: $af-card-indicator-bg;
+          border: 0.5px solid $af-card-indicator-border;
+        }
+        &-title {
+          color: $af-card-title;
+        }
+        &-subtitle {
+          color: $af-card-subtitle;
+        }
+        &-description {
+          color: $af-card-description;
+        }
+        &-icon {
+          background-color: inherit;
+
+          &-shape {
+            background: $af-icon-shape-bg;  // this will be color of icon, default is --BLUE
+          }
+        }
+      }
+    }
+
+    &-content--orange {
+      $af-card-indicator-bg: $pale-orange;               // soft
+      $af-card-indicator-border: $moderate-orange;       // moderate
+      $af-icon-shape-bg: $moderate-orange;               // moderate
+
+      border-bottom: 1px solid $af-card-border;
+
+      .af-card {
+        &-indicator {
+          background: $af-card-indicator-bg;
+          border: 0.5px solid $af-card-indicator-border;
+        }
+        &-title {
+          color: $af-card-title;
+        }
+        &-subtitle {
+          color: $af-card-subtitle;
+        }
+        &-description {
+          color: $af-card-description;
+        }
+        &-icon {
+          background-color: inherit;
+
+          &-shape {
+            background: $af-icon-shape-bg;  // this will be color of icon, default is --BLUE
+          }
+        }
+      }
+    }
+
+    &-content--yellow {
+      $af-card-indicator-bg: $pale-yellow;               // soft
+      $af-card-indicator-border: $moderate-yellow;       // moderate
+      $af-icon-shape-bg: $moderate-yellow;               // moderate
+
+      border-bottom: 1px solid $af-card-border;
+
+      .af-card {
+        &-indicator {
+          background: $af-card-indicator-bg;
+          border: 0.5px solid $af-card-indicator-border;
+        }
+        &-title {
+          color: $af-card-title;
+        }
+        &-subtitle {
+          color: $af-card-subtitle;
+        }
+        &-description {
+          color: $af-card-description;
+        }
+        &-icon {
+          background-color: inherit;
+
+          &-shape {
+            background: $af-icon-shape-bg;  // this will be color of icon, default is --BLUE
+          }
+        }
+      }
+    }
+  }
+}
+
+.af-card {
+  position: relative;
+}
+
+.af-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+
+  &-toggle {
+    background: $white;
+    border: 1px solid $af-card-border;
+    border-radius: 4px;
+    color: $theme-primary-text;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 18px;
+    padding: 6px 10px;
+  }
+
+  &-menu {
+    max-height: 260px;
+    min-width: 220px;
+    overflow-y: auto;
+  }
+}

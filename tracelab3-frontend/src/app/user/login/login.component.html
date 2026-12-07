@@ -1,0 +1,104 @@
+<div class="container">
+  <div class="row login-row position-relative pt-5 pt-lg-0">
+
+    <div class="logo-fixed-container">
+      <img src="/assets/landing-page/landing-ATC-logo.png" alt="Logo image">
+    </div>
+
+    <div class="col-sm-12 col-lg-6 align-self-center pt-5 pt-lg-0">
+      <div class="login-left-inner">
+
+        <div class="login-title" i18n="@@login.title">Chào mừng trở lại!</div>
+        <div class="login-small-spacer"></div>
+        <div class="login-subtitle" i18n="@@login.subtitle">Đăng nhập để tiếp tục</div>
+        <div class="login-big-spacer"></div>
+        <form class="form-group">
+          <label for="username" class="mb-0 mt-3 text-input-label">
+            <div [class.sc-invalid-feedback-label-color]="submitted && loginForm.get('username').invalid" i18n="@@login.input.username.label">
+              Tên đăng nhập (Email)
+            </div>
+          </label>
+          <input
+            class="form-control text-input-bigger mb-0"
+            id="username"
+            [ngClass]="{ 'is-invalid': submitted && loginForm.get('username').invalid }"
+            placeholder="Nhập email đăng nhập"
+            type="text"
+            i18n-placeholder="@@login.input.username.placeholder"
+            [formControl]="$any(loginForm.get('username'))">
+          @if (submitted) {
+            @if (loginForm.get('username').errors; as errors) {
+              <div class="sc-invalid-feedback">
+                @if (errors.required) {
+                  <div i18n="@@login.input.username.error">
+                Vui lòng nhập tên đăng nhập
+              </div>
+                }
+                @if (errors.wrongEmail) {
+                  <div i18n="@@login.input.username.errorWrongFormat">
+                Tên đăng nhập không đúng định dạng.
+              </div>
+                }
+              </div>
+            }
+          }
+          <div class="login-small-spacer"></div>
+          <div class="login-small-spacer"></div>
+          <label for="password" class="mb-0 mt-3 text-input-label">
+            <div [class.sc-invalid-feedback-label-color]="submitted && loginForm.get('password').invalid" i18n="@@login.input.password.label">
+              Mật khẩu
+            </div>
+          </label>
+          <div class="input-group">
+            <input
+              class="form-control text-input-bigger"
+              id="password"
+              [ngClass]="{ 'is-invalid': submitted && loginForm.get('password').invalid }"
+              style="margin-bottom: 0;"
+              type="password"
+              placeholder="Nhập mật khẩu"
+              i18n-placeholder="@@login.input.password.placeholder"
+              [formControl]="$any(loginForm.get('password'))"
+              (keyup.enter)="login()">
+
+          </div>
+          @if (submitted) {
+            <div>
+              @if (loginForm.get('password').errors; as errors) {
+                <div class="sc-invalid-feedback">
+                  @if (errors.required) {
+                    <div i18n="@@login.input.password.error">
+                <span>
+                  Vui lòng nhập mật khẩu
+                </span>
+              </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </form>
+        <div class="login-medium-spacer"></div>
+
+        <div>
+          <a [routerLink]="['/', 'reset-password']" i18n="@@login.link.forgotYourPassword"><span class="login-forgot-password">Quên mật khẩu?</span></a>
+        </div>
+
+        <div class="login-small-spacer"></div>
+        <div class="login-small-spacer"></div>
+        <div class="login-small-spacer"></div>
+        <div class="login-small-spacer"></div>
+        <button class="btn btn-register" (click)="login()" i18n="@@login.button.login">
+          <span>Đăng nhập</span>
+        </button>
+
+      </div>
+    </div>
+    <div class="col-sm-12 col-lg-6 pt-5 pt-lg-0" style="background-color: rgba(247,247,247,0.56); border-radius: 32px;">
+      <div class="login-right-side-text">
+        Truy xuất nguồn gốc sản phẩm trên chuỗi khối cùng TRACE.LAB3
+      </div>
+    </div>
+
+  </div>
+</div>

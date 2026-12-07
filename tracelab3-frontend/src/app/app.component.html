@@ -1,0 +1,11 @@
+<router-outlet></router-outlet>
+
+@if (globalEventsManager.showLoadingSpinnerEmitter | async) {
+  <div class="global-overlay-backdrop spinner-fade-in full-page-center"
+    >
+    <div class="lds-ripple">
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+}

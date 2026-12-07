@@ -1,0 +1,178 @@
+# see
+# https://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html
+# for full list of options
+
+# Deployment environment (DEV, TEST, PROD)
+INATrace.env = DEV
+
+spring.main.banner-mode = off
+
+# Server settings
+server.forward-headers-strategy = framework
+server.port = 8080
+
+management.health.mail.enabled =  false
+
+# To allow uploads of large files (images)
+spring.servlet.multipart.max-file-size = 10MB
+
+# increase async request timeout (in milliseconds) to avoid AsyncRequestTimeoutException
+spring.mvc.async.request-timeout = 120000
+
+# Springdoc
+springdoc.default-produces-media-type = application/json
+springdoc.api-docs.version = OPENAPI_3_0
+
+# DataSource settings
+# New installations choose the engine: mysql (default) or postgresql.
+INATrace.database.vendor = mysql
+INATrace.database.name =
+INATrace.database.hostname = localhost
+INATrace.database.port = 3306
+INATrace.database.url = jdbc:mysql://${INATrace.database.hostname}:${INATrace.database.port}/${INATrace.database.name}?autoReconnect=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+INATrace.database.dialect = com.abelium.inatrace.configuration.CustomMySQLDialect
+INATrace.database.auto-quote-keyword = false
+
+spring.datasource.url = ${INATrace.database.url}
+spring.datasource.username =
+spring.datasource.password =
+# spring.jpa.show-sql = true
+spring.jpa.hibernate.ddl-auto = update
+spring.jpa.autocommit = true
+
+# disable jmx to prevent exceptions by hikari connection pool on localhost
+spring.jmx.enabled = false
+
+# increase the maximum pool size and make in growable
+spring.datasource.hikari.maximumPoolSize = 20
+spring.datasource.hikari.minimumIdle = 10
+spring.datasource.hikari.idleTimeout = 30000
+# lower Hikari db pool lifetime to 30s to quickly recover after Aurora failover
+spring.datasource.hikari.maxLifetime = 30000
+
+# Hibernate naming strategies (fixes case with one class being embedded multiple times into same entity
+spring.jpa.hibernate.naming.implicit-strategy = org.hibernate.boot.model.naming.ImplicitNamingStrategyComponentPathImpl
+spring.jpa.hibernate.naming.physical-strategy = org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+spring.jpa.properties.hibernate.dialect = ${INATrace.database.dialect}
+spring.jpa.properties.hibernate.auto_quote_keyword = ${INATrace.database.auto-quote-keyword}
+# Hibernate 7.4 removed MySQLDialect's implicit default of 2. Without it, loading an
+# entity by id join-fetches the whole eager graph and can exceed MySQL's 61-table limit.
+spring.jpa.properties.hibernate.max_fetch_depth = 2
+
+# Create/update envers auditing tables
+spring.jpa.properties.hibernate.hbm2ddl.auto = update
+
+# FlyWay (FlywayProperties)
+spring.flyway.baseline-on-migrate = true
+spring.flyway.out-of-order = true
+spring.flyway.validate-on-migrate = false
+spring.flyway.fail-on-missing-locations = false
+spring.flyway.table = schema_version
+spring.flyway.ignore-migration-patterns = *:missing,*:future
+spring.flyway.locations = classpath:com/abelium/inatrace/db/migrations,classpath:/db/migrations/{vendor},classpath:/db/migrations/common
+
+spring.jackson.datatype.datetime.write-dates-as-timestamps = false
+spring.jackson.datatype.datetime.write-date-timestamps-as-nanoseconds = false
+spring.jackson.datatype.datetime.read-date-timestamps-as-nanoseconds = false
+spring.jackson.default-property-inclusion=non_null
+
+# to avoid warning in thymeleaf 3
+spring.thymeleaf.mode = HTML
+
+# set to true in production
+spring.thymeleaf.cache = false
+
+# SMTP settings -- optional.
+# With INATrace.mail.sendingEnabled = false (below) the application starts without
+# them and simply never sends. Set spring.mail.host before turning sending on,
+# otherwise startup fails with an explicit message rather than dropping mail silently.
+#spring.mail.protocol = smtp
+#spring.mail.host =
+#spring.mail.port = 1025
+#spring.mail.username =
+#spring.mail.password =
+#spring.mail.properties.mail.smtp.auth = true
+# prevent hanging on unresponsive server
+spring.mail.properties.mail.smtp.connectiontimeout = 5000
+spring.mail.properties.mail.smtp.timeout = 3000
+spring.mail.properties.mail.smtp.writetimeout = 5000
+# set to true to log smtp server requests/responses
+spring.mail.properties.mail.debug = false
+
+# mail template properties
+INATrace.mail.template.from =
+
+INATrace.mail.redirect = 
+
+# if sending mail is enabled
+INATrace.mail.sendingEnabled = false
+
+# mail to send when a new registration is requested
+INATrace.loginManager.mail =
+
+# info email
+INATrace.info.mail =
+
+# Tokens name and expiration
+INATrace.auth.accessTokenCookieName = inatrace-accessToken
+INATrace.auth.accessTokenExpirationSec = 3600
+INATrace.auth.refreshTokenCookieName = inatrace-refreshToken
+INATrace.auth.refreshTokenExpirationSec = 300
+# Random secret of at least 32 bytes, unique per installation (e.g. `openssl rand -base64 48`).
+# The backend refuses to start without it.
+INATrace.auth.jwtSigningKey = 
+# BCrypt work factor. Keep this at 10 or higher outside of test profiles.
+INATrace.auth.bcryptStrength = 10
+
+# path to other documents
+INATrace.documents.root = documents/
+
+# file storage location (local path)
+INATrace.fileStorage.root = inatrace_file_storage_path
+
+# url (prefix) for email confirmation after registration
+INATrace.emailConfirmation.url = http://localhost:4200/confirm-email/
+
+# url (prefix) for password reset
+INATrace.passwordReset.url = http://localhost:4200/reset-password/
+
+# prefix for FE
+INATrace.fe.url =
+
+# Maxmind geoip database path (local path)
+INATrace.maxmindDB.path =
+
+# "Secret" token for logging request
+INATrace.requestLog.token =
+
+# Exchange rate API key
+INAtrace.exchangerate.apiKey =
+# Optional: legacy provider URL and per-request deadline in milliseconds.
+INAtrace.exchangerate.baseURL = http://api.exchangeratesapi.io/v1
+INAtrace.exchangerate.requestTimeoutMs = 30000
+# Set false only in environments where automatic external refreshes are intentionally disabled.
+INATrace.currency.autoUpdate.enabled = true
+
+# Beyco integration OAuth2 data
+beyco.oauth2.clientId =
+beyco.oauth2.clientSecret =
+beyco.oauth2.url =
+
+beyco.integration.url =
+# Connection and response deadlines in milliseconds.
+beyco.integration.connectTimeoutMs = 30000
+beyco.integration.readTimeoutMs = 30000
+
+# AgStack integration
+INATrace.agstack.email =
+INATrace.agstack.password =
+INATrace.agstack.baseURL =
+INATrace.agstack.loginBaseURL =
+# Maximum time for each login or boundary request, in milliseconds.
+INATrace.agstack.requestTimeoutMs = 30000
+
+# FAO GeoID registry integration (read-only: resolves a GeoID to its GeoJSON boundary during
+# farmer import). Optional - leave empty to skip the lookup entirely. The public resolver,
+# https://data.apps.fao.org/geoid, needs no credentials.
+INATrace.geoid.baseURL =
+INATrace.geoid.timeoutSeconds = 15

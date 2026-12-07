@@ -1,0 +1,47 @@
+diff --git a/node_modules/react-native-date-picker/android/build.gradle b/node_modules/react-native-date-picker/android/build.gradle
+index b2803c4..ea10692 100644
+--- a/node_modules/react-native-date-picker/android/build.gradle
++++ b/node_modules/react-native-date-picker/android/build.gradle
+@@ -51,7 +51,7 @@ android {
+     buildTypes {
+         release {
+             minifyEnabled false
+-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
++            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+         }
+     }
+ }
+diff --git a/node_modules/react-native-date-picker/ios/DatePicker.m b/node_modules/react-native-date-picker/ios/DatePicker.m
+--- a/node_modules/react-native-date-picker/ios/DatePicker.m
++++ b/node_modules/react-native-date-picker/ios/DatePicker.m
+@@ -7 +7 @@
+-#import "RCTComponent.h"
++#import <React/RCTComponent.h>
+@@ -10,4 +10,4 @@
+-#import "RCTUtils.h"
+-#import "UIView+React.h"
+-#import "RCTConvert.h"
+-#import "RCTView.h"
++#import <React/RCTUtils.h>
++#import <React/UIView+React.h>
++#import <React/RCTConvert.h>
++#import <React/RCTView.h>
+diff --git a/node_modules/react-native-date-picker/ios/RNDatePickerManager.mm b/node_modules/react-native-date-picker/ios/RNDatePickerManager.mm
+--- a/node_modules/react-native-date-picker/ios/RNDatePickerManager.mm
++++ b/node_modules/react-native-date-picker/ios/RNDatePickerManager.mm
+@@ -6 +6 @@
+-#import "RCTConvert.h"
++#import <React/RCTConvert.h>
+diff --git a/node_modules/react-native-date-picker/ios/RNDatePicker.mm b/node_modules/react-native-date-picker/ios/RNDatePicker.mm
+--- a/node_modules/react-native-date-picker/ios/RNDatePicker.mm
++++ b/node_modules/react-native-date-picker/ios/RNDatePicker.mm
+@@ -4 +4 @@
+-#import "RCTConvert.h"
++#import <React/RCTConvert.h>
+@@ -15,3 +15,3 @@
+-#import "RCTUtils.h"
+-#import "UIView+React.h"
+-#import "RCTComponent.h"
++#import <React/RCTUtils.h>
++#import <React/UIView+React.h>
++#import <React/RCTComponent.h>

@@ -1,0 +1,77 @@
+<div class="modal-container">
+  <div class="modal-header">
+    <h4 class="modal-title sp-faq-modal-title">{{title}}</h4>
+    @if (dismissable) {
+      <button type="button" class="btn-close" aria-label="Close"
+        (click)="activeModal.dismiss('Cross click')">
+      </button>
+    }
+  </div>
+  <div class="modal-body">
+    <textinput
+      [form]="form.get('number')"
+      label="Batch number"
+      style="width: 100%"
+      placeholder="Enter batch number"
+      [isInvalid]="submitted && form.get('number').invalid">
+      @if (submitted) {
+        @if (form.get('number').errors; as errors) {
+          <div class="sc-invalid-feedback">
+            @if (errors.required) {
+              <div>
+                Batch number is required
+              </div>
+            }
+          </div>
+        }
+      }
+    </textinput>
+    <app-datepicker
+      label="Production date"
+      [form]="form.get('productionDate')"
+      [invalid]="submitted && form.get('productionDate').invalid">
+      @if (submitted) {
+        @if (form.get('productionDate').errors; as errors) {
+          <div class="sc-invalid-feedback">
+            @if (errors.required) {
+              <div>
+                Production date is required
+              </div>
+            }
+          </div>
+        }
+      }
+    </app-datepicker>
+
+    <app-datepicker
+      label="Expiry date"
+      [form]="form.get('expiryDate')"
+      [invalid]="submitted && form.get('expiryDate').invalid">
+      @if (submitted) {
+        @if (form.get('expiryDate').errors; as errors) {
+          <div class="sc-invalid-feedback">
+            @if (errors.required) {
+              <div>
+                Expiry date is required
+              </div>
+            }
+            @if (errors.endBeforeStart) {
+              <div>
+                Expiry date must be later than prodution date
+              </div>
+            }
+          </div>
+        }
+      }
+    </app-datepicker>
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outlined" (click)="cancel()">
+      <span>Cancel</span>
+    </button>
+    <button type="button" class="btn" [class.disabled]="form.invalid" (click)="onConfirm()">
+      <span>{{saveText}}</span>
+    </button>
+  </div>
+</div>
