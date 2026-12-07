@@ -55,12 +55,18 @@
               id="password"
               [ngClass]="{ 'is-invalid': submitted && loginForm.get('password').invalid }"
               style="margin-bottom: 0;"
-              type="password"
+              [type]="showPassword ? 'text' : 'password'"
               placeholder="Nhập mật khẩu"
               i18n-placeholder="@@login.input.password.placeholder"
               [formControl]="$any(loginForm.get('password'))"
               (keyup.enter)="login()">
-
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              (click)="showPassword = !showPassword"
+              aria-label="Hiện/ẩn mật khẩu">
+              <i class="fa" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </button>
           </div>
           @if (submitted) {
             <div>

@@ -17,6 +17,7 @@ import { AuthService } from '../../core/auth.service';
 export class LoginComponent implements OnInit {
 
   submitted = false;
+  showPassword = false;
 
   loginErrorStatus$: BehaviorSubject<string>;
   userProfile: ApiResponseApiUser;
