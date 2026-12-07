@@ -3,7 +3,7 @@ export default {
   background: '#F7F7F7',
   orange: '#C87711',
   lightOrange: '#F5C07B',
-  green: '#999933',
+  green: '#0d6efd',
   yellow: '#FFC000',
   lightGray: '#E6E6E6',
   darkGray: '#CCCCCC',

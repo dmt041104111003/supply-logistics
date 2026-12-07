@@ -10,7 +10,7 @@ module.exports = {
         Background: '#F7F7F7',
         Orange: '#C87711',
         LightOrange: '#F5C07B',
-        Green: '#999933',
+        Green: '#0d6efd',
         Yellow: '#FFC000',
         LightGray: '#E6E6E6',
         DarkGray: '#CCCCCC',
