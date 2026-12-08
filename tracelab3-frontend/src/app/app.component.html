@@ -1,11 +1,7 @@
 <router-outlet></router-outlet>
 
 @if (globalEventsManager.showLoadingSpinnerEmitter | async) {
-  <div class="global-overlay-backdrop spinner-fade-in full-page-center"
-    >
-    <div class="lds-ripple">
-      <div></div>
-      <div></div>
-    </div>
+  <div class="global-loading-skeleton" role="status" aria-label="Đang tải dữ liệu">
+    <span></span><span></span><span></span>
   </div>
 }
