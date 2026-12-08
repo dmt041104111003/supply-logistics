@@ -69,7 +69,7 @@ const routes: Routes = [
     path: '',
     component: LandingPageLayoutComponent,
     children: [
-      { path: '', component: LandingPageComponent, pathMatch: 'full' },
+      { path: '', component: LandingPageComponent, pathMatch: 'full', canActivate: [GuestLoginGuardService] },
     ]
   },
   {
