@@ -401,31 +401,6 @@
       </div>
       <div class="af-form-row">
         <div class="af-form-block--c12">
-          <h2 i18n="@@companyDetail.base.currency">Base currency</h2>
-          <div class="af-form-element">
-            <single-choice label="Currency"
-              i18n-label="@@companyDetail.currency"
-              [formControlInput]="$any(companyDetailForm.get('currency'))"
-              [codebookService]="currencyCodes">
-            </single-choice>
-            @if (submitted) {
-              @if (companyDetailForm.get('currency').errors; as errors) {
-                <div class="sc-invalid-feedback">
-                  @if (errors.required) {
-                    <div i18n-title="@@companyDetail.currency.error">
-                      <span>
-                        Base currency is required
-                      </span>
-                    </div>
-                  }
-                </div>
-              }
-            }
-          </div>
-        </div>
-      </div>
-      <div class="af-form-row">
-        <div class="af-form-block--c12">
           <h2 i18n="@@companyDetail.beycoIntegration.title">Beyco Integration</h2>
           <div class="af-form-element pt-0">
             <checkbox-input [form]="$any(companyDetailForm.get('allowBeycoIntegration'))">

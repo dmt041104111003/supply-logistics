@@ -35,9 +35,7 @@ export function ApiStockOrderValidationScheme(orderType: StockOrderType) {
           : []
       },
       currency: {
-        validators: orderType === 'PURCHASE_ORDER'
-          ? [Validators.required]
-          : []
+        validators: []
       },
       preferredWayOfPayment: {
         validators: [Validators.required]

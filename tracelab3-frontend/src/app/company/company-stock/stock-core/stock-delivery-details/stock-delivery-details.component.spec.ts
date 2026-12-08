@@ -74,6 +74,7 @@ describe('StockDeliveryDetailsComponent open balance', () => {
 
   function renderDelivery(values: any, update: boolean): void {
     component.update = update;
+    (component as any).order = update ? { currency: 'NGN', ...values } : null;
     component.stockOrderForm = createForm(values);
     component.companyProfile = { currency: { code: 'NGN' }, users: [] } as any;
     component.selectedCurrency = 'NGN';
@@ -99,11 +100,11 @@ describe('StockDeliveryDetailsComponent open balance', () => {
     expect(component.stockOrderForm.get('balance').value).toBe(450000);
   });
 
-  it('shows the base payment as the initial balance of a new delivery', () => {
+  it('does not show or initialize a payment balance for a new delivery', () => {
     renderDelivery({ paid: null, balance: null }, false);
 
-    expect(component.stockOrderForm.get('cost').value).toBe('750000.00');
-    expect(component.stockOrderForm.get('balance').value).toBe('750000.00');
+    expect(fixture.nativeElement.querySelector('[placeholder="Open balance"]')).toBeNull();
+    expect(component.stockOrderForm.get('balance').value).toBeNull();
   });
 
   it('clears the balance when the price is not determined', () => {
@@ -115,6 +116,7 @@ describe('StockDeliveryDetailsComponent open balance', () => {
 
   function renderForSubmit(values: any = {}): void {
     component.update = true;
+    (component as any).order = { pricePerUnit: 10, currency: 'NGN', ...values };
     component.stockOrderForm = createForm(values);
     component.companyProfile = { currency: { code: 'NGN' }, users: [] } as any;
     component.selectedCurrency = values.currency === null ? '-' : 'NGN';
@@ -140,7 +142,8 @@ describe('StockDeliveryDetailsComponent open balance', () => {
   }
 
   it('shows the blocking fields instead of silently ignoring an invalid save', async () => {
-    renderForSubmit({ currency: null });
+    renderForSubmit();
+    component.stockOrderForm.get('totalGrossQuantity').setValue(null);
     const events = jasmine.createSpyObj('GlobalEventManagerService', ['push', 'showLoading']);
     const stockApi = jasmine.createSpyObj('StockOrderControllerService', ['createOrUpdateStockOrder']);
     (component as any).globalEventsManager = events;
@@ -150,8 +153,8 @@ describe('StockDeliveryDetailsComponent open balance', () => {
 
     expect(stockApi.createOrUpdateStockOrder).not.toHaveBeenCalled();
     expect(events.push).toHaveBeenCalledWith(jasmine.objectContaining({ notificationType: 'error' }));
-    expect(events.push.calls.mostRecent().args[0].message).toContain('Company currency');
-    expect(component.validationErrors).toContain('Company currency');
+    expect(events.push.calls.mostRecent().args[0].message).toContain('Quantity');
+    expect(component.validationErrors).toContain('Quantity');
     expect(component.updatePOInProgress).toBeFalse();
   });
 
@@ -192,10 +195,25 @@ describe('StockDeliveryDetailsComponent open balance', () => {
     expect(component.updatePOInProgress).toBeFalse();
   });
 
-  it('shows a visible warning when the company has no base currency', () => {
-    renderForSubmit({ currency: null });
-    fixture.detectChanges();
+  it('saves a new receipt without sending financial fields', async () => {
+    renderForSubmit();
+    component.update = false;
+    (component as any).clearPricingValidators();
+    const events = jasmine.createSpyObj('GlobalEventManagerService', ['push', 'showLoading']);
+    const stockApi = jasmine.createSpyObj('StockOrderControllerService', ['createOrUpdateStockOrder']);
+    stockApi.createOrUpdateStockOrder.and.returnValue(of({ status: 'OK' }));
+    (component as any).globalEventsManager = events;
+    (component as any).stockOrderControllerService = stockApi;
+    spyOn(component as any, 'setIdentifier').and.resolveTo();
+    spyOn(component as any, 'reloadOrder').and.stub();
 
-    expect(fixture.nativeElement.textContent).toContain('company has no base currency');
+    await component.createOrUpdatePurchaseOrder(false);
+
+    expect(stockApi.createOrUpdateStockOrder).toHaveBeenCalledTimes(1);
+    const payload = stockApi.createOrUpdateStockOrder.calls.mostRecent().args[0];
+    expect(payload.totalGrossQuantity).toBe(100);
+    for (const key of ['currency', 'pricePerUnit', 'cost', 'paid', 'balance', 'preferredWayOfPayment']) {
+      expect(Object.hasOwn(payload, key)).toBeFalse();
+    }
   });
 });

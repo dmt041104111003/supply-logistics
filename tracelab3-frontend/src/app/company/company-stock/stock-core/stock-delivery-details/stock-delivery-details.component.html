@@ -42,15 +42,6 @@
               </div>
             </div>
           }
-          @if (orderType === 'PURCHASE_ORDER' && selectedCurrency === '-') {
-            <div class="af-form-row">
-              <div class="af-form-block--c12">
-                <div class="alert alert-warning" role="alert" i18n="@@productLabelStock.delivery.validation.currencyMissing">
-                  The company has no base currency configured. Set one in Company profile before creating a delivery.
-                </div>
-              </div>
-            </div>
-          }
           <div class="af-form-row">
             <!-- First block in first row -->
             <div class="af-form-block--c6">
@@ -175,7 +166,7 @@
                         [required]="true"
                         notFoundText="Nothing found"
                         i18-notFoundText="@@productLabelStockPurchaseOrdersModal.singleChoice.semiProduct.nothing"
-                        i18-typeToSearchText="@@productLabelStockPurchaseOrdersModal.singleChoice.semiProduct.enterSearchTerm"
+                        i18n-typeToSearchText="@@productLabelStockPurchaseOrdersModal.singleChoice.semiProduct.enterSearchTerm"
                         typeToSearchText="Enter search term"
                         class="custom labelPlaceholder"
                         style="border:none">
@@ -183,7 +174,7 @@
                     </div>
                   </div>
                 </div>
-                @if (displayPriceDeterminedLater) {
+                @if (hasLegacyPricing && displayPriceDeterminedLater) {
                   <div class="af-row">
                     <div class="af-c6"></div>
                     <div class="af-c6">
@@ -215,6 +206,7 @@
                       }
                     </textinput>
                   </div>
+                  @if (hasLegacyPricing) {
                   <div class="af-c6">
                     <textinput
                       [form]="stockOrderForm.get('pricePerUnit')"
@@ -238,6 +230,7 @@
                       }
                     </textinput>
                   </div>
+                  }
                 </div>
                 @if (showTare || showDamagedPriceDeduction) {
                   <div class="af-row">
@@ -273,7 +266,7 @@
                       }
                     </div>
                     <div class="af-c6">
-                      @if (showDamagedPriceDeduction) {
+                      @if (hasLegacyPricing && showDamagedPriceDeduction) {
                         <textinput
                           [form]="stockOrderForm.get('damagedPriceDeduction')"
                           [label]="damagedPriceDeductionLabel"
@@ -362,6 +355,7 @@
                         }
                       </textinput>
                     </div>
+                    @if (hasLegacyPricing) {
                     <div class="af-c6">
                       <textinput [form]="finalPriceForm"
                         [label]="finalPriceLabel"
@@ -382,8 +376,10 @@
                         }
                       </textinput>
                     </div>
+                    }
                   </div>
                 }
+                @if (hasLegacyPricing) {
                 <div class="af-row">
                   <div class="af-c6">
                     <textinput
@@ -430,6 +426,7 @@
                     </single-choice>
                   </div>
                 </div>
+                }
                 <div class="af-row">
                 </div>
                 @if (showOrganic) {

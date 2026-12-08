@@ -1276,8 +1276,9 @@ public class StockOrderService extends BaseService {
                     throw new ApiException(ApiStatus.VALIDATION_ERROR, "Total quantity needs to be provided!");
                 }
 
-                if (apiStockOrder.getPricePerUnit() == null && !Boolean.TRUE.equals(apiStockOrder.getPriceDeterminedLater())) {
-                    throw new ApiException(ApiStatus.VALIDATION_ERROR, "Price per unit needs to be provided!");
+                boolean hasPrice = apiStockOrder.getPricePerUnit() != null;
+                if (!hasPrice && apiStockOrder.getDamagedPriceDeduction() != null) {
+                    throw new ApiException(ApiStatus.VALIDATION_ERROR, "Price deduction requires a unit price!");
                 }
 
                 entity.setPricePerUnit(apiStockOrder.getPricePerUnit());
@@ -1286,7 +1287,7 @@ public class StockOrderService extends BaseService {
                 if (entity.getDamagedPriceDeduction() != null){
                     pricePerUnitReduced = entity.getPricePerUnit().subtract(entity.getDamagedPriceDeduction());
                 }
-                if (!Boolean.TRUE.equals(apiStockOrder.getPriceDeterminedLater())) {
+                if (hasPrice && !Boolean.TRUE.equals(apiStockOrder.getPriceDeterminedLater())) {
                     entity.setCost(pricePerUnitReduced.multiply(entity.getTotalQuantity()));
 
                     if (processingOrder == null) {

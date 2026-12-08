@@ -101,7 +101,7 @@ export const ApiCompanyGetValidationScheme = {
       validators: []
     },
     currency: {
-      validators: [Validators.required]
+      validators: []
     },
     documents: {
       validators: []

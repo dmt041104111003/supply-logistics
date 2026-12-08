@@ -159,12 +159,12 @@ ORDER BY p.position;
 
 INSERT INTO stockorder (creationtimestamp, updatetimestamp, entityversion, identifier, internallotnumber,
                         orderid, ordertype, totalquantity, totalgrossquantity, fulfilledquantity,
-                        availablequantity, priceperunit, currency, cost, paid, balance,
+                        availablequantity,
                         ispurchaseorder, isopenorder, isavailable, pricedeterminedlater,
                         productiondate, deliverytime, company_id, "createdBy_id", facility_id,
                         measurementunittype_id, producerusercustomer_id, semiproduct_id)
 SELECT now(), now(), 0, 'VNDEMO-LOT-001', 'VNDEMO-LOT-001', 'VNDEMO-LOT-001',
-       'PURCHASE_ORDER', 100, 100, 0, 100, 75000, 'VND', 7500000, 0, 7500000,
+       'PURCHASE_ORDER', 100, 100, 0, 100,
        true, false, true, false, DATE '2026-11-25', DATE '2026-11-26',
        :coop_id, :admin_id, :depot_id, :kg_id, :farmer_id, :coffee_bean_id
 WHERE NOT EXISTS (SELECT FROM stockorder WHERE company_id = :coop_id AND identifier = 'VNDEMO-LOT-001');

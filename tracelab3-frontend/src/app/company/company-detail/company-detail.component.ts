@@ -24,7 +24,6 @@ import {
 } from '../../m-product/product-label/validation';
 import { ApiCompanyDocument } from 'src/api/model/apiCompanyDocument';
 import { CompanyDetailTabManagerComponent } from './company-detail-tab-manager/company-detail-tab-manager.component';
-import { CurrenciesService } from '../../shared-services/currencies.service';
 import { AuthService } from '../../core/auth.service';
 import { ApiValueChain } from '../../../api/model/apiValueChain';
 import { ActiveValueChainService } from '../../shared-services/active-value-chain.service';
@@ -105,7 +104,6 @@ export class CompanyDetailComponent extends CompanyDetailTabManagerComponent imp
     private valueChainController: ValueChainControllerService,
     protected globalEventsManager: GlobalEventManagerService,
     public countryCodes: CountryService,
-    public currencyCodes: CurrenciesService,
     protected router: Router,
     protected authService: AuthService
   ) {

@@ -71,6 +71,13 @@ export class StockDeliveryDetailsComponent implements OnInit, OnDestroy {
   measureUnit = '-';
   selectedCurrency = '-';
 
+  get hasLegacyPricing(): boolean {
+    return this.update && !!this.order && (
+      !!this.order.currency || this.order.pricePerUnit != null || this.order.cost != null ||
+      !!this.order.preferredWayOfPayment || this.order.priceDeterminedLater === true
+    );
+  }
+
   searchWomenCoffeeForm = new UntypedFormControl(null, Validators.required);
   codebookWomenCoffee = EnumSifrant.fromObject(this.womenCoffeeList);
   codebookOrganic = EnumSifrant.fromObject(this.yesNo);
@@ -379,10 +386,7 @@ export class StockDeliveryDetailsComponent implements OnInit, OnDestroy {
     // Initialize preferred way of payments
     this.codebookPreferredWayOfPayment = EnumSifrant.fromObject(this.preferredWayOfPaymentList);
 
-    // Set initial data
-    if (this.selectedCurrency !== '-') {
-      this.stockOrderForm.get('currency').setValue(this.selectedCurrency);
-    }
+    this.clearPricingValidators();
 
     this.stockOrderForm.get('orderType').setValue(this.orderType);
     this.setDate();
@@ -442,6 +446,7 @@ export class StockDeliveryDetailsComponent implements OnInit, OnDestroy {
       this.stockOrderForm.get('pricePerUnit').clearValidators();
       this.stockOrderForm.get('damagedPriceDeduction').clearValidators();
     }
+    if (!this.hasLegacyPricing) this.clearPricingValidators();
     this.stockOrderForm.updateValueAndValidity();
   }
 
@@ -483,6 +488,16 @@ export class StockDeliveryDetailsComponent implements OnInit, OnDestroy {
     }
 
     const data: ApiStockOrder = _.cloneDeep(this.stockOrderForm.value);
+    if (!this.hasLegacyPricing) {
+      delete data.currency;
+      delete data.pricePerUnit;
+      delete data.cost;
+      delete data.paid;
+      delete data.balance;
+      delete data.preferredWayOfPayment;
+      delete data.damagedPriceDeduction;
+      delete data.priceDeterminedLater;
+    }
 
     // Remove keys that are not set
     Object.keys(data).forEach((key) => (data[key] == null) && delete data[key]);
@@ -519,9 +534,6 @@ export class StockDeliveryDetailsComponent implements OnInit, OnDestroy {
     const errors: string[] = [];
 
     if (this.orderType === 'PURCHASE_ORDER') {
-      if (this.selectedCurrency === '-' || form.get('currency').invalid) {
-        errors.push($localize`:@@productLabelStock.delivery.validation.currency:Company currency`);
-      }
       if (this.employeeForm.invalid || form.get('creatorId').invalid) {
         errors.push($localize`:@@productLabelStock.delivery.validation.employee:Cooperative employee`);
       }
@@ -785,7 +797,7 @@ export class StockDeliveryDetailsComponent implements OnInit, OnDestroy {
     );
     this.stockOrderForm.get('tare').updateValueAndValidity();
     this.stockOrderForm.get('damagedPriceDeduction').setValidators(
-        this.orderType === 'PURCHASE_ORDER' &&
+        this.hasLegacyPricing && this.orderType === 'PURCHASE_ORDER' &&
         this.facility &&
         this.facility.displayPriceDeductionDamage &&
         !this.stockOrderForm.get('priceDeterminedLater').value ?
@@ -805,6 +817,14 @@ export class StockDeliveryDetailsComponent implements OnInit, OnDestroy {
     this.searchWomenCoffeeForm.updateValueAndValidity();
     this.stockOrderForm.get('womenShare').setValidators(womenShareRequired ? [Validators.required] : []);
     this.stockOrderForm.get('womenShare').updateValueAndValidity();
+  }
+
+  private clearPricingValidators(): void {
+    for (const key of ['currency', 'pricePerUnit', 'preferredWayOfPayment', 'damagedPriceDeduction']) {
+      const control = this.stockOrderForm.get(key);
+      control.clearValidators();
+      control.updateValueAndValidity();
+    }
   }
 
   get tareInvalidCheck() {
