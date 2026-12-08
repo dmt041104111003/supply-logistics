@@ -43,6 +43,27 @@ export async function createPurchase(request, state, suffix) {
 
 export async function runStock(suite, state, ready) {
   const { scenario, request } = suite;
+  await scenario('trace receipt: create, update and deny foreign write without financial fields', [ready], async () => {
+    const { fixture: f, owner, unrelated, runId } = state;
+    const receipt = {
+      identifier: `${runId}-TRACE-RECEIPT`, orderType: 'PURCHASE_ORDER',
+      facility: ref(f.facility_a_depot), semiProduct: ref(f.semi_green),
+      producerUserCustomer: ref(f.farmer_a), totalGrossQuantity: 20, totalQuantity: 20,
+      fulfilledQuantity: 0, productionDate
+    };
+    await request(stock, { method: 'PUT', session: unrelated.session, body: receipt, expected: 403 });
+    const { data: created } = await request(stock, { method: 'PUT', session: owner.session, body: receipt });
+    const receiptId = id(created);
+    await request(stock, {
+      method: 'PUT', session: owner.session, body: { ...receipt, id: receiptId, comments: 'QA receipt update' }
+    });
+    const { data } = await request(`${stock}/${receiptId}`, { session: owner.session });
+    check(data.identifier === receipt.identifier && data.comments === 'QA receipt update' &&
+      data.producerUserCustomer?.id === f.farmer_a && data.totalQuantity === 20 &&
+      ['currency', 'pricePerUnit', 'cost', 'paid', 'balance', 'preferredWayOfPayment'].every(key => data[key] == null),
+    'trace receipt must retain its provenance without writing financial data');
+    return { evidence: { receiptId, farmerId: f.farmer_a } };
+  });
   const flow = 'purchase: opening quantity and financial balance';
   const source = await scenario(flow, [ready], async () => {
     const source = await createPurchase(request, state, 'PURCHASE');
