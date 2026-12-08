@@ -49,6 +49,12 @@ describe('AuthService', () => {
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
+  it('checks the session on a direct login-page visit', () => {
+    const { userController } = createService(['login']);
+    jasmine.clock().tick(1000);
+    expect(userController.getProfileForUser).toHaveBeenCalledTimes(1);
+  });
+
   it('redirects after login only once an active profile has loaded', async () => {
     const { service, userController, router } = createService(['login']);
     userController.login.and.returnValue(of({ status: 'OK' }));

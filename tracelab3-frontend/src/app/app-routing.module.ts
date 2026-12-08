@@ -39,6 +39,7 @@ import {
 } from './company/company-detail/company-processing-actions/company-detail-processing-actions-detail/company-detail-processing-actions-detail.component';
 import { AdminOrCompanyAdminGuardService } from './core/guards/admin-or-company-admin-guard.service';
 import { ActivatedUserGuardService } from './core/guards/activated-user-guard.service';
+import { GuestLoginGuardService } from './core/guards/guest-login-guard.service';
 import { CompanyAdminGuardService } from './core/guards/company-admin-guard.service';
 import { CompanyDashboardComponent } from './company/company-dashboard/company-dashboard.component';
 
@@ -54,6 +55,7 @@ export function loginMatcher(url) {
 const routes: Routes = [
   {
     matcher: loginMatcher,
+    canActivate: [GuestLoginGuardService],
     component: GuestLayoutComponent,
     children: [
       { path: '', component: LoginComponent, pathMatch: 'full' },

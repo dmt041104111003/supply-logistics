@@ -10,7 +10,7 @@ import { ApiUserGet } from 'src/api/model/apiUserGet';
 })
 export class AuthService {
 
-  private readonly pathsToIgnoreRefresh = ['login', 'p-cd', 'q-cd', 'q', 'p'];
+  private readonly pathsToIgnoreRefresh = ['p-cd', 'q-cd', 'q', 'p'];
 
   private readonly userProfileSubject = new ReplaySubject<ApiUserGet | null>(1);
   userProfile$ = this.userProfileSubject.asObservable();
