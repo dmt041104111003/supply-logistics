@@ -215,11 +215,11 @@
                 <div [class.col-9]="!flexCol" [class.col]="flexCol">
                   <div class="input-group">
                     <div class="mb-3">
-                      <input class="form-control" name="fileSimple"
+                      <input class="visually-hidden" name="fileSimple"
                         [id]="attachmentUploaderId" #fileSimple type="file" ng2FileSelect [disabled]="readOnly"
                         [uploader]="uploader" />
-                      <label class="form-label labelPlaceholder" i18n="attachmentUploader.label.chooseFile"
-                      [for]="attachmentUploaderId" ng2FileSelect>Choose file</label>
+                      <label class="btn btn-outlined localized-file-picker" i18n="@@trace.attachment.chooseFile"
+                      [for]="attachmentUploaderId">Chọn tệp</label>
                     </div>
                   </div>
                 </div>
@@ -234,10 +234,10 @@
               <div class="row">
                 <div [class.col-9]="!flexCol" [class.col]="flexCol">
                   <div class="mb-3">
-                    <input class="form-control" name="fileSimple" #fileSimple
+                    <input class="visually-hidden" name="fileSimple" #fileSimple [id]="attachmentUploaderId"
                       [disabled]="readOnly"
                       type="file" ng2FileSelect [uploader]="uploader" />
-                    <label class="form-label labelPlaceholder" ng2FileSelect>{{truncateFilename(uploadName)}}</label>
+                    <label class="btn btn-outlined localized-file-picker" [for]="attachmentUploaderId">{{truncateFilename(uploadName)}}</label>
                   </div>
                 </div>
                 <div [class.col-3]="!flexCol" [class.col-2]="flexCol">

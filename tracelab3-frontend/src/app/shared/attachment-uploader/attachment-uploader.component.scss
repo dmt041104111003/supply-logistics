@@ -120,3 +120,17 @@ label.file-input {
   color: $danger;
   font-size: 1.5rem;
 }
+.localized-file-picker {
+  cursor: pointer;
+  border: 1px solid currentColor;
+}
+
+input:focus-visible + .localized-file-picker {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+input:disabled + .localized-file-picker {
+  opacity: .5;
+  cursor: not-allowed;
+}
