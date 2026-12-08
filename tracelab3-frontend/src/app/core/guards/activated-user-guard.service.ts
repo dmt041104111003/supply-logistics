@@ -17,6 +17,7 @@ export class ActivatedUserGuardService  {
   async canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean | UrlTree> {
     const res = await this.authService.userProfile$.pipe(take(1)).toPromise();
 
-    return res && res.status === ApiUserGet.StatusEnum.ACTIVE;
+    if (!res) return this.router.createUrlTree(['/login']);
+    return res.status === ApiUserGet.StatusEnum.ACTIVE;
   }
 }

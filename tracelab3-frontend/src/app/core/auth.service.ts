@@ -29,6 +29,8 @@ export class AuthService {
 
     if (!skipRefresh) {
       setTimeout(() => this.refreshUserProfile());
+    } else {
+      this.userProfileSubject.next(null);
     }
   }
 
@@ -38,13 +40,12 @@ export class AuthService {
 
       const resp = await this.userController.getProfileForUser().toPromise();
 
-      if (resp) {
-        this.userProfileSubject.next(resp.data);
-      } else {
-        this.userProfileSubject.next(null);
-      }
+      const profile = resp?.data ?? null;
+      this.userProfileSubject.next(profile);
+      return profile;
     } catch (error) {
       this.userProfileSubject.next(null);
+      return null;
     }
   }
 
@@ -59,9 +60,11 @@ export class AuthService {
       catchError(() => {
         return of(null);
       })
-    ).subscribe(() => {
+    ).subscribe(result => {
+      if (result?.status !== 'OK') return;
 
-      this.refreshUserProfile().then(() => {
+      this.refreshUserProfile().then(profile => {
+        if (profile?.status !== ApiUserGet.StatusEnum.ACTIVE) return;
         if (redirect !== null) {
           if (typeof redirect === 'string') {
             this.router.navigate([redirect]).then();

@@ -2,6 +2,14 @@
   <app-company-left-panel></app-company-left-panel>
 
   <div class="main dashboard-container">
+    @if (!companySelectionReady) {
+      <p role="status">Đang kiểm tra tổ chức…</p>
+    } @else if (companyId === null) {
+      <div class="alert alert-info" role="status">
+        Chọn một tổ chức bạn là thành viên để xem báo cáo.
+        <a routerLink="/home">Về trang làm việc</a>
+      </div>
+    } @else {
     <div class="af-form-wrapper">
 
       <!-- DASHBOARD PAGE TITLE -->
@@ -132,7 +140,7 @@
                         [(ngModel)]="semiProductModelChoice"
                         notFoundText="Nothing found"
                         i18-notFoundText="@@companyDashboardComponent.singleChoice.semiProduct.nothing"
-                        i18-typeToSearchText="@@companyDashboardComponent.singleChoice.semiProduct.enterSearchTerm"
+                        i18n-typeToSearchText="@@companyDashboardComponent.singleChoice.semiProduct.enterSearchTerm"
                         typeToSearchText="Enter search term"
                         class="custom labelPlaceholder"
                         [disabled]="this.facilities?.length < 1"
@@ -316,6 +324,7 @@
       </div>
 
     </div>
+    }
   </div>
 
 </app-authorised-layout>

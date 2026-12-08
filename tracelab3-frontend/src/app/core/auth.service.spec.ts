@@ -1,4 +1,4 @@
-import { of } from 'rxjs';
+import { firstValueFrom, of } from 'rxjs';
 import { AuthService } from './auth.service';
 
 describe('AuthService', () => {
@@ -9,12 +9,13 @@ describe('AuthService', () => {
         children: [{ url: routeSegments.map(path => ({ path })) }]
       }
     } as any;
-    const router = {} as any;
+    const router = { navigate: jasmine.createSpy('navigate').and.resolveTo(true) } as any;
     const userController = {
-      getProfileForUser: jasmine.createSpy('getProfileForUser').and.returnValue(of({ data: {} }))
+      getProfileForUser: jasmine.createSpy('getProfileForUser').and.returnValue(of({ data: {} })),
+      login: jasmine.createSpy('login')
     } as any;
 
-    return { service: new AuthService(route, router, userController), userController };
+    return { service: new AuthService(route, router, userController), userController, router };
   };
 
   beforeEach(() => jasmine.clock().install());
@@ -38,5 +39,38 @@ describe('AuthService', () => {
     jasmine.clock().tick(1000);
 
     expect(userController.getProfileForUser).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not fetch a profile or redirect after rejected credentials', () => {
+    const { service, userController, router } = createService(['login']);
+    userController.login.and.returnValue(of({ status: 'ERROR' }));
+    service.login('test', 'invalid', '/home');
+    expect(userController.getProfileForUser).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('redirects after login only once an active profile has loaded', async () => {
+    const { service, userController, router } = createService(['login']);
+    userController.login.and.returnValue(of({ status: 'OK' }));
+    userController.getProfileForUser.and.returnValues(
+      of({ data: { status: 'DEACTIVATED' } }),
+      of({ data: { status: 'ACTIVE' } })
+    );
+    service.login('test', 'example', '/home');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(router.navigate).not.toHaveBeenCalled();
+    service.login('test', 'example', '/home');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(router.navigate).toHaveBeenCalledOnceWith(['/home']);
+  });
+
+  it('reports a response without profile data as unauthenticated', async () => {
+    const { service, userController } = createService(['home']);
+    userController.getProfileForUser.and.returnValue(of({ status: 'ERROR' }));
+    const next = firstValueFrom(service.userProfile$);
+    jasmine.clock().tick(1000);
+    expect(await next).toBeNull();
   });
 });

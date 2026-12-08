@@ -19,6 +19,8 @@ import { CompanyCollectingFacilitiesService } from '../../shared-services/compan
 import { GeneralSifrantService } from '../../shared-services/general-sifrant.service';
 import { ApiProcessingAction } from '../../../api/model/apiProcessingAction';
 import {CompanyFacilitiesService} from '../../shared-services/company-facilities.service';
+import { AuthService } from '../../core/auth.service';
+import { firstValueFrom } from 'rxjs';
 import {
   CompanyProcessingActionsByStatusService
 } from '../../shared-services/company-processing-actions-by-status.service';
@@ -45,7 +47,8 @@ export class CompanyDashboardComponent implements OnInit {
     public valueChainController: ValueChainControllerService,
     private procActionController: ProcessingActionControllerService,
     private dashboardControllerService: DashboardControllerService,
-    private fileSaverService: FileSaverService
+    private fileSaverService: FileSaverService,
+    private authService: AuthService
   ) { }
 
   faTimes = faTimes;
@@ -56,7 +59,8 @@ export class CompanyDashboardComponent implements OnInit {
   deliveriesGraphTrunked = false;
   procPerformanceGraphTrunked = false;
 
-  companyId = Number(localStorage.getItem('selectedUserCompany'));
+  companyId: number | null = null;
+  companySelectionReady = false;
 
   semiProductModelChoice = null;
 
@@ -238,14 +242,19 @@ export class CompanyDashboardComponent implements OnInit {
     return (this.processingPerformanceForm.get(name) as UntypedFormControl);
   }
 
-  ngOnInit(): void {
-    this.companyId = Number(localStorage.getItem('selectedUserCompany'));
+  async ngOnInit(): Promise<void> {
+    const profile = await firstValueFrom(this.authService.userProfile$);
+    const memberships = profile?.companyIds ?? [];
+    const storedId = Number(localStorage.getItem('selectedUserCompany'));
+    this.companyId = memberships.includes(storedId) ? storedId : memberships.length === 1 ? memberships[0] : null;
+    this.companySelectionReady = true;
+    if (this.companyId === null) return;
     this.facilityCodebook = new CompanyCollectingFacilitiesService(this.facilityController, this.companyId);
     this.companyFacilityCodebook = new CompanyFacilitiesService(this.facilityController, this.companyId);
 
     this.companyControllerService.getCompany(this.companyId).subscribe(
       next => {
-        this.companyValueChains = next.data.valueChains;
+        this.companyValueChains = next?.data?.valueChains ?? [];
 
         this.companyValueChains.forEach(valueChain => {
           this.valueChainController.getValueChain(valueChain.id).subscribe(

@@ -1,6 +1,11 @@
 <app-authorised-layout class="position-relative">
 
   <div class="container">
+    <section class="workspace-heading" aria-labelledby="workspace-title">
+      <p class="workspace-brand">TRACE.LAB3</p>
+      <h1 id="workspace-title">Không gian truy xuất</h1>
+      <p>Chọn công việc để bắt đầu: theo dõi lô hàng, quản lý nông hộ hoặc xem báo cáo.</p>
+    </section>
 
     <div class="row">
       <div class="col nav-buttons-container">
@@ -14,8 +19,9 @@
           #myStockNavButtonTooltip="ngbTooltip">
           <a routerLink="/my-stock">
             <div class="nav-button-inner">
-              <img src="../../../assets/icons/icon-my-stock.svg" alt="Warehouse icon">
+              <img src="../../../assets/icons/icon-my-stock.svg" alt="">
               <h4 i18n="@@productLabel.sideTitle.stock">My stock</h4>
+              <p>Tiếp nhận, chế biến và tra cứu lô hàng.</p>
             </div>
           </a>
           <ng-template #myStockNavButtonTooltipTemplate>
@@ -32,7 +38,7 @@
         <div class="nav-button">
           <a routerLink="/my-orders">
             <div class="nav-button-inner">
-              <img src="assets/icons/icon-orders.svg" alt="Orders icon">
+              <img src="assets/icons/icon-orders.svg" alt="">
               <h4 i18n="@@productLabel.sideTitle.orders">Orders</h4>
             </div>
           </a>
@@ -42,7 +48,7 @@
           <div class="nav-button">
             <a routerLink="/my-customers">
               <div class="nav-button-inner">
-                <img src="assets/icons/icon-my-customers.svg" alt="Store icon">
+                <img src="assets/icons/icon-my-customers.svg" alt="">
                 <h4 i18n="@@userHome.customers.title">My customers</h4>
               </div>
             </a>
@@ -58,8 +64,9 @@
           #farmersNavButtonTooltip="ngbTooltip">
           <a (click)="openMyFarmers()">
             <div class="nav-button-inner">
-              <img src="assets/icons/icon-farmers.svg" alt="Farmer icon">
+              <img src="assets/icons/icon-farmers.svg" alt="">
               <h4 i18n="@@companyLeftPanel.farmers">Farmers</h4>
+              <p>Quản lý hồ sơ nông hộ và thửa đất.</p>
             </div>
           </a>
           <ng-template #farmersNavButtonTooltipTemplate>
@@ -74,7 +81,7 @@
           <div class="nav-button">
             <a routerLink="/my-collectors">
               <div class="nav-button-inner">
-                <img src="assets/icons/icon-collectors.svg" alt="Collector icon">
+                <img src="assets/icons/icon-collectors.svg" alt="">
                 <h4 i18n="@@companyLeftPanel.collectors">Collectors</h4>
               </div>
             </a>
@@ -84,8 +91,9 @@
         <div class="nav-button">
           <a routerLink="/company-dashboard">
             <div class="nav-button-inner">
-              <img src="assets/icons/icon-dashboard.svg" alt="Dashboard icon">
+              <img src="assets/icons/icon-dashboard.svg" alt="">
               <h4 i18n="@@userHome.dashboard.title">Dashboard</h4>
+              <p>Xem số liệu tiếp nhận và chế biến.</p>
             </div>
           </a>
         </div>

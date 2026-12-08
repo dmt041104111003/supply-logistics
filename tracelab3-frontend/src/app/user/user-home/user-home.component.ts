@@ -177,13 +177,8 @@ export class UserHomeComponent implements OnInit, OnDestroy, AfterViewInit {
             }
           }
 
-          this.showCollectorsNavButton = company?.supportsCollectors;
-
-          company?.companyRoles?.forEach(cr => {
-            if (cr === CompanyRolesEnum.BUYER) {
-              this.showMyCustomersNavButton = true;
-            }
-          });
+          this.showCollectorsNavButton = !!company?.supportsCollectors;
+          this.showMyCustomersNavButton = company?.companyRoles?.includes(CompanyRolesEnum.BUYER) ?? false;
         });
   }
 
