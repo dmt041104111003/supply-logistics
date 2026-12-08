@@ -241,7 +241,7 @@ public class UserCustomerImportService extends BaseService {
                     if (!sameFarmerField(existingFarmer.getSurname(), getString(row.getCell(1)))
                             || !sameFarmerField(existingFarmer.getName(), getString(row.getCell(2)))
                             || !sameFarmerField(existingFarmer.getLocation().getAddress().getCity(), getString(row.getCell(11)))
-                            || !sameFarmerField(existingFarmer.getLocation().getAddress().getCountry().getCode(), getString(row.getCell(15)))) {
+                            || !sameFarmerField(existingFarmer.getLocation().getAddress().getCountry().getCode(), spreadsheetCountryCode(row))) {
                         rowValidation.getColumnValidationErrors().add(new ApiUserCustomerImportColumnValidationError(
                                 getCellAddress(row.getCell(0)), UserCustomerImportCellErrorType.INVALID_VALUE));
                         response.getValidationErrors().add(rowValidation);
@@ -286,8 +286,8 @@ public class UserCustomerImportService extends BaseService {
                     apiUserCustomer.getLocation().getAddress().setState(getString(row.getCell(12)));
                     apiUserCustomer.getLocation().getAddress().setZip(getStringOrNumeric(row.getCell(13)));
                     apiUserCustomer.getLocation().getAddress().setOtherAddress(getString(row.getCell(14)));
-                    apiUserCustomer.getLocation().getAddress().setCountry(CommonApiTools.toApiCountry(getCountryByCode(getString(row.getCell(15)))));
-                    apiUserCustomer.getLocation().getAddress().getCountry().setCode(getString(row.getCell(15)));
+                    apiUserCustomer.getLocation().getAddress().setCountry(CommonApiTools.toApiCountry(getCountryByCode(spreadsheetCountryCode(row))));
+                    apiUserCustomer.getLocation().getAddress().getCountry().setCode(spreadsheetCountryCode(row));
 
                     // Farm info
                     apiUserCustomer.setFarm(new ApiFarmInformation());
@@ -841,12 +841,12 @@ public class UserCustomerImportService extends BaseService {
         }
 
         // Country
-        if (emptyCell(row.getCell(15))) {
+        if (!isVietnamTemplate(row) && emptyCell(row.getCell(15))) {
             rowValidation.getColumnValidationErrors().add(new ApiUserCustomerImportColumnValidationError(
                     new CellReference(row.getRowNum(), 15).formatAsString(), UserCustomerImportCellErrorType.REQUIRED));
-        } else if (invalidCell(row.getCell(15), CellType.STRING)) {
+        } else if (!isVietnamTemplate(row) && invalidCell(row.getCell(15), CellType.STRING)) {
             rowValidation.getColumnValidationErrors().add(new ApiUserCustomerImportColumnValidationError(getCellAddress(row.getCell(15)), UserCustomerImportCellErrorType.INCORRECT_TYPE));
-        } else if (getCountryByCode(getString(row.getCell(15))) == null) {
+        } else if (getCountryByCode(spreadsheetCountryCode(row)) == null) {
             rowValidation.getColumnValidationErrors().add(new ApiUserCustomerImportColumnValidationError(getCellAddress(row.getCell(15)), UserCustomerImportCellErrorType.INVALID_VALUE));
         }
 
@@ -1072,6 +1072,15 @@ public class UserCustomerImportService extends BaseService {
         }
     }
 
+    private boolean isVietnamTemplate(Row row) {
+        Row header = row.getSheet().getRow(4);
+        return header != null && "TRACE.LAB3:VN".equals(getString(header.getCell(15)));
+    }
+
+    private String spreadsheetCountryCode(Row row) {
+        return isVietnamTemplate(row) ? "VN" : getString(row.getCell(15));
+    }
+
     private Country getCountryByCode(String code) {
         Country country = Torpedo.from(Country.class);
         Torpedo.where(country.getCode()).eq(code);
@@ -1092,7 +1101,7 @@ public class UserCustomerImportService extends BaseService {
     private List<ApiPlot> createUserGeoData(Row row, Long productTypeId, Map<String, List<ApiPlot>> geoIdCache)
             throws ApiException {
 
-        String countryCode = getString(row.getCell(15));
+        String countryCode = spreadsheetCountryCode(row);
         String geoId = emptyCell(row.getCell(GEO_ID_COLUMN)) ? null : row.getCell(GEO_ID_COLUMN).getStringCellValue().trim();
         String geoData = emptyCell(row.getCell(GEO_DATA_COLUMN)) ? null : row.getCell(GEO_DATA_COLUMN).getStringCellValue().trim();
 

@@ -7,7 +7,6 @@ import { ToastrService } from 'ngx-toastr';
 import { faFileExcel} from '@fortawesome/free-solid-svg-icons';
 import { ApiUserCustomer } from '../../../../api/model/apiUserCustomer';
 import { GlobalEventManagerService } from '../../../core/global-event-manager.service';
-import { LanguageCodeHelper } from '../../../language-code-helper';
 import { SelectedUserCompanyService } from '../../../core/selected-user-company.service';
 import { ApiUserCustomerImportRowValidationError } from '../../../../api/model/apiUserCustomerImportRowValidationError';
 import { FarmerImportConfirmationService } from '../../../../api/api/farmerImportConfirmation.service';
@@ -39,7 +38,7 @@ export class CompanyFarmersImportComponent implements OnInit {
   koboSheets: {id: string, name: string, headers: string[], selected: string}[] = [];
   private koboSelections: string[] = [];
 
-  farmerImportTemplateHref = '';
+  readonly farmerImportTemplateHref = '/assets/farmer-import/Mau_nhap_nong_ho_Viet_Nam.xlsx';
 
   constructor(
       private confirmationService: FarmerImportConfirmationService,
@@ -54,17 +53,6 @@ export class CompanyFarmersImportComponent implements OnInit {
       if (cp) {
         this.companyId = cp.id;
 
-        // Depending on the selected user company, set the appropriate farmer import template for download
-        const companyCountryCode = cp.headquarters?.country?.code;
-        if (companyCountryCode === 'RW') {
-          this.farmerImportTemplateHref = '/assets/farmer-import/Template_list_of_farmers_Rwanda_en.xlsx';
-        } else if (companyCountryCode === 'HN') {
-          this.farmerImportTemplateHref = '/assets/farmer-import/Plantilla_listado_de_agricultores_Honduras_es.xlsx';
-        } else if (LanguageCodeHelper.getCurrentLocale() === 'es') {
-          this.farmerImportTemplateHref = '/assets/farmer-import/Plantilla_listado_de_agricultores_otros_paises_es.xlsx';
-        } else {
-          this.farmerImportTemplateHref = '/assets/farmer-import/Template_list_of_farmers_other_countries_en.xlsx';
-        }
       }
     });
   }
