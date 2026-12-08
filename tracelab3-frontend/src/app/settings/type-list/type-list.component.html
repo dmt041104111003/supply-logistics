@@ -1,4 +1,13 @@
-@if (types$ | async; as types) {
+@if (types$ | async; as result) {
+  @if (result.state === 'loading') {
+    <div class="type-list-state" role="status">Đang tải danh mục…</div>
+  } @else if (result.state === 'error') {
+    <div class="type-list-state type-list-state--error" role="alert">
+      Không tải được danh mục.
+      <button type="button" class="btn btn-outlined" (click)="reloadPage()">Thử lại</button>
+    </div>
+  }
+  @if (result.data; as types) {
   <div class="main-inside-main">
     @if (types && types.items && types.items.length > 0) {
       <table class="af-table">
@@ -171,7 +180,7 @@
       </table>
     }
     @if (types && types.items && types.items.length === 0) {
-      <div class="no-list-results" i18n="@@settingsTypes.noTypes">
+      <div class="type-list-state" i18n="@@settingsTypes.noTypes">
       No types found
     </div>
     }
@@ -186,4 +195,5 @@
       [rotate]="true">
     </ngb-pagination>
   </div>
+  }
 }

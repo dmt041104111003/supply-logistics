@@ -23,3 +23,20 @@
 .align-center {
   text-align: center;
 }
+
+.type-list-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-block: 12px 20px;
+  padding: 16px;
+  border: 1px solid $top-bar-border;
+  border-radius: 8px;
+  background: $white;
+  color: $theme-primary-text;
+}
+
+.type-list-state--error {
+  border-inline-start: 3px solid $danger;
+}

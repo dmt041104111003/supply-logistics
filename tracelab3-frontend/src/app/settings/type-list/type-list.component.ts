@@ -1,12 +1,11 @@
 import { Component, OnInit, Input, Output, EventEmitter, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { GlobalEventManagerService } from '../../core/global-event-manager.service';
 import { UntypedFormControl } from '@angular/forms';
-import { BehaviorSubject, combineLatest } from 'rxjs';
-import { startWith, debounceTime, tap, switchMap, map, shareReplay, take } from 'rxjs/operators';
+import { BehaviorSubject, combineLatest, Observable, of } from 'rxjs';
+import { catchError, defaultIfEmpty, startWith, debounceTime, switchMap, map, shareReplay, take, timeout } from 'rxjs/operators';
 import { ActivatedRoute } from '@angular/router';
 import { TypeDetailModalComponent } from '../type-detail-modal/type-detail-modal.component';
 import { NgbModalImproved } from '../../core/ngb-modal-improved/ngb-modal-improved.service';
-import { environment } from 'src/environments/environment';
 import { FacilityTypeControllerService } from '../../../api/api/facilityTypeController.service';
 import { MeasureUnitTypeControllerService } from '../../../api/api/measureUnitTypeController.service';
 import { ProcessingEvidenceTypeControllerService } from '../../../api/api/processingEvidenceTypeController.service';
@@ -15,6 +14,11 @@ import { SemiProductControllerService } from '../../../api/api/semiProductContro
 import { ProcessingEvidenceFieldControllerService } from '../../../api/api/processingEvidenceFieldController.service';
 import { ProductTypeControllerService } from '../../../api/api/productTypeController.service';
 import { AuthService } from '../../core/auth.service';
+
+interface CategoryResponse {
+  status?: string;
+  data?: { items?: any[]; count?: number };
+}
 
 @Component({
     selector: 'app-type-list',
@@ -83,24 +87,24 @@ export class TypeListComponent implements OnInit, OnChanges {
           limit: this.pageSize
         };
       }).pipe(
-      tap(() => this.globalEventsManager.showLoading(true)),
       switchMap(params => {
-        return this.apiLink(params);
+        const failed = { state: 'error' as const, data: null };
+        return (this.apiLink(params) ?? of(null)).pipe(
+          timeout({ first: 8000 }),
+          map(resp => {
+            if (resp?.status !== 'OK' || !Array.isArray(resp.data?.items)) return failed;
+            this.showed = resp.data.items.length;
+            this.all = resp.data.count ?? this.showed;
+            this.showing.emit(this.showed);
+            this.countAll.emit(this.all);
+            return { state: 'ready' as const, data: resp.data };
+          }),
+          defaultIfEmpty(failed),
+          catchError(() => of(failed)),
+          startWith({ state: 'loading' as const, data: null })
+        );
       }),
-      map((resp) => {
-        if (resp) {
-          this.showed = 0;
-          if (resp.data && resp.data.count && (this.pageSize - resp.data.count > 0)) { this.showed = resp.data.count; }
-          else if (resp.data && resp.data.count && (this.pageSize - resp.data.count <= 0)) {
-            const temp = resp.data.count - (this.pageSize * (this.page - 1));
-            this.showed = temp >= this.pageSize ? this.pageSize : temp;
-          }
-          this.showing.emit(this.showed);
-          return resp.data;
-        }
-      }),
-      tap(() => this.globalEventsManager.showLoading(false)),
-      shareReplay(1)
+      shareReplay({ bufferSize: 1, refCount: true })
   );
 
   sortOptions: SortOption[] = [
@@ -241,7 +245,6 @@ export class TypeListComponent implements OnInit, OnChanges {
       this.isRegionalAdmin = up?.role === 'REGIONAL_ADMIN';
     });
 
-    this.setAll().then();
     if (this.type === 'facility-types') { this.title = $localize`:@@settingsTypes.typeList.title.facility:Facility types`; }
     if (this.type === 'measurement-unit-types') { this.title = $localize`:@@settingsTypes.typeList.title.measurement:Measurement unit types`; }
     if (this.type === 'action-types') { this.title = $localize`:@@settingsTypes.typeList.title.actions:Action types`; }
@@ -259,23 +262,15 @@ export class TypeListComponent implements OnInit, OnChanges {
     this.paging$.next(event);
   }
 
-  reloadPage(delay = true) {
-    if (delay) {
-      setTimeout(() => {
-        this.setAll().then();
-        this.reloadPingList$.next(true);
-      }, environment.reloadDelay);
-    } else {
-      this.setAll().then();
-      this.reloadPingList$.next(true);
-    }
+  reloadPage() {
+    this.reloadPingList$.next(true);
   }
 
   changeSort(event) {
     this.sortingParams$.next({ sortBy: event.key, sort: event.sortOrder });
   }
 
-  apiLink(params) {
+  apiLink(params): Observable<CategoryResponse> | undefined {
     if (this.type === 'facility-types') {
       return this.facilityTypeService.getFacilityTypeListByMap({ ...params });
     }
@@ -386,52 +381,6 @@ export class TypeListComponent implements OnInit, OnChanges {
 
   showPagination() {
     return ((this.showed - this.pageSize) === 0 && this.all >= this.pageSize) || this.page > 1;
-  }
-
-  async setAll() {
-
-    if (this.type === 'facility-types') {
-      const res = await this.facilityTypeService.getFacilityTypeList().pipe(take(1)).toPromise();
-      if (res && res.status === 'OK' && res.data && res.data.count >= 0) {
-        this.all = res.data.count;
-        this.countAll.emit(res.data.count);
-      }
-    }
-    if (this.type === 'measurement-unit-types') {
-      const res = await this.measureUnitTypeService.getMeasureUnitTypeList().pipe(take(1)).toPromise();
-      if (res && res.status === 'OK' && res.data && res.data.count >= 0) {
-        this.all = res.data.count;
-        this.countAll.emit(res.data.count);
-      }
-    }
-    if (this.type === 'processing-evidence-types') {
-      const res = await this.processingEvidenceTypeService.getProcessingEvidenceTypeList().pipe(take(1)).toPromise();
-      if (res && res.status === 'OK' && res.data && res.data.count >= 0) {
-        this.all = res.data.count;
-        this.countAll.emit(res.data.count);
-      }
-    }
-    if (this.type === 'processing-evidence-fields') {
-      const res = await this.processingEvidenceFieldService.getProcessingEvidenceFieldList().pipe(take(1)).toPromise();
-      if (res && res.status === 'OK' && res.data && res.data.count >= 0) {
-        this.all = res.data.count;
-        this.countAll.emit(res.data.count);
-      }
-    }
-    if (this.type === 'semi-products') {
-      const res = await this.semiProductsService.getSemiProductList().pipe(take(1)).toPromise();
-      if (res && res.status === 'OK' && res.data && res.data.count >= 0) {
-        this.all = res.data.count;
-        this.countAll.emit(res.data.count);
-      }
-    }
-    if (this.type === 'product-types') {
-      const res = await this.productTypesService.getProductTypes().pipe(take(1)).toPromise();
-      if (res && res.status === 'OK' && res.data && res.data.count >= 0) {
-        this.all = res.data.count;
-        this.countAll.emit(res.data.count);
-      }
-    }
   }
 
   getBooleanSign(value: boolean) {
