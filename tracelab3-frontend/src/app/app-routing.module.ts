@@ -74,6 +74,7 @@ const routes: Routes = [
   },
   {
     path: 'register',
+    canActivate: [GuestLoginGuardService],
     component: GuestLayoutComponent,
     children: [
       { path: '', component: RegisterComponent, pathMatch: 'full' },
@@ -352,6 +353,7 @@ const routes: Routes = [
   },
   {
     path: 'reset-password',
+    canActivate: [GuestLoginGuardService],
     component: GuestLayoutComponent,
     children: [
       { path: '', component: ResetPasswordRequestComponent, pathMatch: 'full' },
@@ -359,6 +361,7 @@ const routes: Routes = [
   },
   {
     path: 'reset-password/:token',
+    canActivate: [GuestLoginGuardService],
     component: GuestLayoutComponent,
     children: [
       { path: '', component: ResetPasswordComponent, pathMatch: 'full' },
