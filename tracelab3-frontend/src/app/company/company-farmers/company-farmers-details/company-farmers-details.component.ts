@@ -89,6 +89,7 @@ export class CompanyFarmersDetailsComponent implements OnInit, OnDestroy {
   farmerIdPing$ = new BehaviorSubject<number>(this.route.snapshot.params.id);
   productTypesForm = new UntypedFormControl(null);
   productTypes: ApiProductType[] = [];
+  noConfiguredProductTypes = false;
   productTypesCodebook: CompanyProductTypesService;
   selectedProductTypesForm = new UntypedFormControl(null, [ListNotEmptyValidator()]);
 
@@ -258,7 +259,8 @@ export class CompanyFarmersDetailsComponent implements OnInit, OnDestroy {
         this.update = false;
         // this code sets the default product type, when only 1 is available
         const defaultProdTypeCheck = await this.companyService.getCompanyProductTypes(this.companyId).pipe(take(1)).toPromise();
-        if (defaultProdTypeCheck && defaultProdTypeCheck.status === 'OK') {
+        if (defaultProdTypeCheck?.status === 'OK' && defaultProdTypeCheck.data) {
+          this.noConfiguredProductTypes = defaultProdTypeCheck.data.count === 0;
           if (defaultProdTypeCheck.data.count === 1) {
             this.productTypes = defaultProdTypeCheck.data.items;
           }

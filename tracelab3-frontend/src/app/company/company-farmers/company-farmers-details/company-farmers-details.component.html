@@ -458,9 +458,12 @@
         </div>
         <div class="af-form-row">
           <div class="af-form-block--c12">
+            @if (noConfiguredProductTypes) {
+              <p class="alert alert-warning" role="status">Tổ chức chưa có loại sản phẩm để gắn với nông hộ. Liên hệ quản trị viên tổ chức để thiết lập chuỗi giá trị và loại sản phẩm.</p>
+            }
             <div class="af-bottom-buttons" i18n="@@collectorDetail.modal.footer.buttons">
                         <button class="btn btn-outlined me-2" data-bs-dismiss="modal" type="button" (click)="dismiss()"><span>Cancel</span></button>
-                        <button class="btn" type="button" (click)="save()"><span>Save</span></button>
+                        <button class="btn" type="button" [disabled]="noConfiguredProductTypes" (click)="save()"><span>Save</span></button>
                     </div>
           </div>
         </div>
