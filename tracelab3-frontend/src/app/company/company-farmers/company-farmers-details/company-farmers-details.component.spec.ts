@@ -37,6 +37,16 @@ describe('CompanyFarmersDetailsComponent GeoJSON upload', () => {
     spyOn(component, 'ngOnInit').and.stub();
   });
 
+  it('initializes missing nested data for existing farmers without replacing stored values', () => {
+    component.farmer = { id: 17, name: 'Kiểm thử', location: {}, farm: null, bank: null } as any;
+    component.prepareEdit();
+    expect(component.farmer.name).toBe('Kiểm thử');
+    expect(component.farmer.location.address).toBeTruthy();
+    expect(component.farmer.farm).toBeTruthy();
+    expect(component.farmer.bank).toBeTruthy();
+    expect(() => component.editFarmer()).not.toThrow();
+  });
+
   it('uploads the file, reloads and clears the input on success', async () => {
     const file = new File(['{}'], 'valid.geojson', { type: 'application/json' });
     const event = uploadEvent(file);

@@ -528,6 +528,15 @@ export class CompanyFarmersDetailsComponent implements OnInit, OnDestroy {
     if (this.farmer.bank == null) {
       this.farmer.bank = defaultEmptyObject(ApiBankInformation.formMetadata());
     }
+    if (this.farmer.farm == null) {
+      this.farmer.farm = defaultEmptyObject(ApiFarmInformation.formMetadata());
+    }
+    if (this.farmer.location == null) {
+      this.farmer.location = defaultEmptyObject(ApiLocation.formMetadata());
+    }
+    if (this.farmer.location.address == null) {
+      this.farmer.location.address = defaultEmptyObject(ApiAddress.formMetadata());
+    }
   }
 
   prepareData() {
