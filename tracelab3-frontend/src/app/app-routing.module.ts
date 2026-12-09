@@ -33,7 +33,6 @@ import { CompanyDetailUsersComponent } from './company/company-detail/company-de
 import { CompanyDetailFacilitiesComponent } from './company/company-detail/company-detail-facilities/company-detail-facilities.component';
 import { CompanyDetailFacilityAddComponent } from './company/company-detail/company-detail-facility-add/company-detail-facility-add.component';
 import { CompanyProcessingActionsComponent } from './company/company-detail/company-processing-actions/company-processing-actions.component';
-import { CurrencyListComponent } from './currency-list/currency-list.component';
 import {
   CompanyDetailProcessingActionsDetailComponent
 } from './company/company-detail/company-processing-actions/company-detail-processing-actions-detail/company-detail-processing-actions-detail.component';
@@ -167,12 +166,8 @@ const routes: Routes = [
   },
   {
     path: 'currencies',
-    component: CurrencyListComponent,
+    redirectTo: 'settings/additional',
     pathMatch: 'full',
-    canActivate: [SystemOrRegionalAdminGuardService],
-    data: {
-      drobtinice: null
-    }
   },
   {
     path: 'users',

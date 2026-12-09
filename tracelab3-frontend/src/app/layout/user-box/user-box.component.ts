@@ -58,8 +58,7 @@ export class UserBoxComponent implements OnInit, OnDestroy {
       this.router.url.startsWith('/companies') ||
       this.router.url.startsWith('/users') ||
       this.router.url.startsWith('/settings') ||
-      this.router.url.startsWith('/value-chains') ||
-      this.router.url.startsWith('/currencies');
+      this.router.url.startsWith('/value-chains');
 
     this.showProductStakeholdersTabs = this.router.url.startsWith(`/product-labels/${this.productId}/stakeholders`);
 

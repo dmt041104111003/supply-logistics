@@ -74,7 +74,7 @@
       <li>
         <div class="left-border-active"
           routerLinkActive="active"
-          [ngClass]="{'active': systemUsersActive.isActive || settingsActive.isActive || valueChainsActive.isActive || currenciesActive.isActive }">
+          [ngClass]="{'active': systemUsersActive.isActive || settingsActive.isActive || valueChainsActive.isActive }">
           @if (isAdmin) {
             <button
               [disabled]="isConfirmedOnly"
@@ -100,7 +100,6 @@
       <button routerLink="/my-customers" routerLinkActive #myCustomersActive="routerLinkActive" style="display: none"></button>
       <button routerLink="/company-dashboard" routerLinkActive #companyDashboardActive="routerLinkActive" style="display: none"></button>
       <button routerLink="/value-chains" routerLinkActive #valueChainsActive="routerLinkActive" style="display: none"></button>
-      <button routerLink="/currencies" routerLinkActive #currenciesActive="routerLinkActive" style="display: none"></button>
 
     </ul>
   </nav>
