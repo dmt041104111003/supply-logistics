@@ -14,7 +14,7 @@ import java.util.Set;
 @Table
 @NamedQueries({
 	@NamedQuery(name = "Facility.listCollectingFacilitiesByCompany",
-				query = "SELECT f FROM Facility f INNER JOIN FETCH f.facilityTranslations t INNER JOIN f.company c WHERE c.id = :companyId AND f.isCollectionFacility = true AND t.language = :language AND (f.isDeactivated IS NULL OR f.isDeactivated = false)"),
+				query = "SELECT f FROM Facility f INNER JOIN FETCH f.facilityTranslations t INNER JOIN f.company c WHERE c.id = :companyId AND f.isCollectionFacility = true AND (t.language = :language OR (t.language = com.abelium.inatrace.types.Language.EN AND NOT EXISTS (SELECT 1 FROM FacilityTranslation other WHERE other.facility = f AND other.language = :language))) AND (f.isDeactivated IS NULL OR f.isDeactivated = false)"),
 	@NamedQuery(name = "Facility.countCollectingFacilitiesByCompany",
 				query = "SELECT COUNT(f) FROM Facility f WHERE f.company.id = :companyId AND f.isCollectionFacility = true AND (f.isDeactivated IS NULL OR f.isDeactivated = false)"),
 	@NamedQuery(name = "Facility.countCompanyFacilities",

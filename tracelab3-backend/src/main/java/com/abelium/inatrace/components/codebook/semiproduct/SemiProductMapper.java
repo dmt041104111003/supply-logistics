@@ -37,7 +37,9 @@ public final class SemiProductMapper {
 				.stream()
 				.filter(semiProductTranslation -> semiProductTranslation.getLanguage().equals(language))
 				.findFirst()
-				.orElse(new SemiProductTranslation());
+				.orElseGet(() -> entity.getSemiProductTranslations().stream()
+						.filter(t -> t.getLanguage() == Language.EN)
+						.findFirst().orElse(new SemiProductTranslation()));
 
 		// ApiSemiProduct apiSemiProduct = new ApiSemiProduct();
 		T apiSemiProduct;

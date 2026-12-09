@@ -42,7 +42,9 @@ public final class FacilityMapper {
 				.stream()
 				.filter(facilityTranslation -> facilityTranslation.getLanguage().equals(language))
 				.findFirst()
-				.orElse(new FacilityTranslation());
+				.orElseGet(() -> entity.getFacilityTranslations().stream()
+						.filter(t -> t.getLanguage() == Language.EN)
+						.findFirst().orElse(new FacilityTranslation()));
 
 		ApiFacility apiFacility = new ApiFacility();
 

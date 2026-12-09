@@ -335,6 +335,14 @@ class FacilityApiAuthTest extends AbstractMySqlIntegrationTest {
         assertEquals(before + 1, facilityCount());
     }
 
+    @Test
+    void vietnameseCollectingListFallsBackToEnglishFacilityName() throws Exception {
+        MvcResult result = mockMvc.perform(get("/api/chain/facility/list/collecting/company/" + companyId)
+                .header("language", "VI").cookie(ownerSession)).andReturn();
+        assertEquals(200, result.getResponse().getStatus());
+        assertTrue(result.getResponse().getContentAsString().contains(MARKER));
+    }
+
     private void assertAssociationCounts(int semiProducts, int finalProducts, int valueChains) {
         Facility facility = em.find(Facility.class, facilityId);
         assertEquals(semiProducts, facility.getFacilitySemiProducts().size());
