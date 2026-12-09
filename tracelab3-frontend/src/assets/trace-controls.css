@@ -1,0 +1,23 @@
+:root {
+  --trace-action: #086be0;
+  --trace-action-hover: #0759b8;
+  --trace-action-radius: 8px;
+  --trace-action-weight: 600;
+  --trace-action-padding: 10px 18px;
+}
+.trace-inline-skeleton {
+  width: min(100%, 18rem);
+  height: 1rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #c9dff6 25%, #eaf3fc 50%, #c9dff6 75%);
+  background-size: 200% 100%;
+  animation: trace-inline-shimmer 1.4s linear infinite;
+}
+
+@keyframes trace-inline-shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-inline-skeleton { animation: none; }
+}

@@ -2,7 +2,7 @@
   <div class="modal-header">
     <h4 class="modal-title sp-faq-modal-title">{{title}}</h4>
     @if (dismissable) {
-      <button type="button" class="btn-close" aria-label="Close"
+      <button type="button" class="btn-close" aria-label="Đóng"
         (click)="activeModal.dismiss('Cross click')">
       </button>
     }
@@ -30,7 +30,7 @@
             <span>Cancel</span>
         </button>
     <button type="button"
-      class="btn" [class.disabled]="!companyForm.value || !valueChainForm.value"
+      class="btn btn-primary" [disabled]="!companyForm.value || !valueChainForm.value"
       (click)="onConfirm()"
       i18n="@@companySelect.modal.button.confirm"
       [ngbTooltip]="selectProductCompanyTooltipTemplate"
